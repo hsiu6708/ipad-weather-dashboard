@@ -170,7 +170,7 @@ a:focus, a:hover { text-decoration:underline; }
   }
   function loadWeather() {
     var xhr = new XMLHttpRequest();
-    xhr.open("GET", weatherUrl, true);
+    xhr.open("GET", weatherUrl + "&_=" + new Date().getTime(), true);
     xhr.timeout = 15000;
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
@@ -178,12 +178,12 @@ a:focus, a:hover { text-decoration:underline; }
           try { render(JSON.parse(xhr.responseText)); }
           catch (e) { put("updated", '<span class="error">Could not read weather data. Retrying later.</span>'); }
         } else {
-          put("updated", '<span class="error">Weather service unavailable. Check your internet connection.</span>');
+          put("updated", '<span class="error">Weather request failed (HTTP ' + xhr.status + '). Please retry. </span>');
         }
       }
     };
     xhr.ontimeout = function () { put("updated", '<span class="error">Weather request timed out. Retrying later.</span>'); };
-    xhr.onerror = function () { put("updated", '<span class="error">Could not connect to weather service.</span>'); };
+    xhr.onerror = function () { put("updated", '<span class="error">Network/CORS connection error. Safari could not read the weather response. Please retry.</span>'); };
     xhr.send(null);
   }
   function render(data) {
