@@ -165,7 +165,7 @@ a:focus, a:hover { text-decoration:underline; }
   }
   function loadWeather() {
     var xhr = new XMLHttpRequest();
-    xhr.open("GET", weatherUrl + "&_=" + new Date().getTime(), true);
+    xhr.open("GET", weatherUrl + "?_=" + new Date().getTime(), true);
     xhr.timeout = 15000;
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
