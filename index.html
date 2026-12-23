@@ -8,61 +8,7 @@
 <meta name="theme-color" content="#101b2b">
 <title>Rochedale South Weather Board</title>
 <style>
-* { box-sizing: border-box; }
-html, body { margin:0; min-height:100%; background:#101b2b; color:#f4f7fb; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
-body { padding:18px; }
-.wrap { max-width:1180px; margin:0 auto; }
-.top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; margin-bottom:18px; }
-.brand { color:#9eafc4; font-size:13px; letter-spacing:2px; text-transform:uppercase; }
-.place { font-size:25px; font-weight:600; margin-top:5px; }
-.clock { text-align:right; }
-.time { font-size:35px; font-weight:300; letter-spacing:1px; }
-.date { color:#aab8ca; font-size:14px; margin-top:2px; }
-.grid { display:flex; flex-wrap:wrap; margin:-7px; }
-.card { background:#1b2a3e; border:1px solid #2a3b51; border-radius:15px; padding:17px; margin:7px; min-width:0; }
-.current { flex:1 1 290px; }
-.metrics { flex:2 1 420px; }
-.warnings { flex:1 1 100%; }
-.hourly { flex:1 1 100%; }
-.daily { flex:1 1 100%; }
-.section-title { color:#aebed0; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:13px; }
-.big-temp { font-size:66px; line-height:1; font-weight:300; margin:8px 0; }
-.condition { font-size:18px; color:#d7e1ec; }
-.subtle { color:#9eafc4; font-size:13px; }
-.metric-grid { display:flex; flex-wrap:wrap; }
-.metric { width:50%; padding:10px 8px 10px 0; border-bottom:1px solid #2c3d52; }
-.metric-label { color:#9eafc4; font-size:12px; }
-.metric-value { font-size:21px; margin-top:4px; }
-.warning-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
-.warning-title { font-size:18px; font-weight:600; }
-.warning-copy { color:#aebed0; font-size:13px; line-height:1.5; margin-top:7px; }
-a { color:#9dd5ff; text-decoration:none; }
-a:focus, a:hover { text-decoration:underline; }
-.hours { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:5px; }
-.hour { flex:0 0 112px; padding:10px 8px; margin-right:8px; background:#22344a; border-radius:11px; text-align:center; }
-.hour-time { color:#aebed0; font-size:12px; }
-.hour-icon { font-size:25px; margin:9px 0 5px; }
-.hour-temp { font-size:22px; }
-.hour-rain { color:#9dd5ff; font-size:12px; margin-top:7px; }
-.hour-uv { color:#f4d18a; font-size:12px; margin-top:4px; }
-.days { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.day { flex:1 0 120px; padding:10px 9px; margin-right:8px; background:#22344a; border-radius:11px; text-align:center; }
-.day-name { color:#aebed0; font-size:13px; }
-.day-icon { font-size:25px; margin:10px 0; }
-.day-temps { font-size:18px; }
-.day-rain, .day-uv { font-size:12px; margin-top:6px; color:#aebed0; }
-.footer { color:#8193a9; font-size:11px; line-height:1.5; padding:14px 5px 5px; }
-.status { color:#aebed0; font-size:12px; margin-top:8px; }
-.pill { display:inline-block; background:#2a4058; color:#d8e6f4; padding:6px 9px; border-radius:20px; font-size:11px; }
-.error { color:#ffd18b; }
-@media (max-width:600px) {
- body { padding:11px; }
- .place { font-size:21px; }
- .time { font-size:29px; }
- .card { padding:14px; margin:5px; }
- .grid { margin:-5px; }
- .big-temp { font-size:58px; }
-}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0b1423;color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden}body{padding:12px 16px 8px}.wrap{width:100%;height:100%;max-width:1400px;margin:0 auto;display:flex;flex-direction:column}.top{height:58px;flex:0 0 58px;display:flex;justify-content:space-between;align-items:center;padding:0 5px 7px}.brand{color:#91a9c3;font-size:10px;letter-spacing:2.5px;text-transform:uppercase}.place{font-size:23px;font-weight:600;margin-top:3px}.clock{text-align:right}.time{font-size:31px;font-weight:300;letter-spacing:1px}.date{color:#aab8ca;font-size:11px}.grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}.toprow{height:34%;display:flex;min-height:0}.card{background:#17263a;border:1px solid #263b54;border-radius:16px;padding:13px 15px;margin:4px;min-width:0;min-height:0;overflow:hidden;box-shadow:0 5px 18px rgba(0,0,0,.12)}.current{flex:0 0 37%;background:linear-gradient(135deg,#244a70,#1c3858 52%,#172b45);position:relative}.metrics{flex:1}.warnings{flex:0 0 54px;padding:8px 14px;background:#1a2d43}.hourly{flex:1;display:flex;flex-direction:column}.daily{flex:0 0 23%}.section-title{color:#9eb4cc;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:8px;font-weight:600}.hero-icon{font-size:44px;line-height:1;margin:9px 0 0}.big-temp{font-size:57px;line-height:.98;font-weight:300;margin:3px 0 4px;letter-spacing:-2px}.condition{font-size:16px;color:#e0eaf5}.subtle{color:#9eafc4;font-size:11px}.hero-bottom{position:absolute;left:15px;right:15px;bottom:12px;display:flex;justify-content:space-between;align-items:end}.hero-bottom .subtle{max-width:65%;line-height:1.4}.metric-grid{display:flex;flex-wrap:wrap;height:calc(100% - 20px)}.metric{width:33.333%;height:50%;padding:10px 8px;border-bottom:1px solid #2b3d53;border-right:1px solid #2b3d53}.metric-label{color:#91a8c1;font-size:10px;letter-spacing:.5px}.metric-value{font-size:21px;margin-top:5px;white-space:nowrap}.warning-row{display:flex;align-items:center;justify-content:space-between;height:100%}.warning-title{font-size:13px;font-weight:600}.warning-copy{color:#9eafc4;font-size:10px;margin-top:2px}.warning-row .section-title{margin:0 0 3px;font-size:9px}a{color:#9dd5ff;text-decoration:none}.pill{display:inline-block;background:#2a4058;color:#d8e6f4;padding:5px 9px;border-radius:20px;font-size:10px;white-space:nowrap}.hours{display:flex;flex:1;min-height:0;gap:7px}.hour{flex:1;min-width:0;padding:7px 5px;background:#20344c;border-radius:11px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.hour-time{color:#aebed0;font-size:11px}.hour-icon{font-size:21px;margin:4px 0 2px}.hour-temp{font-size:20px;font-weight:500}.hour-rain{color:#9dd5ff;font-size:10px;margin-top:5px}.hour-uv{color:#f4d18a;font-size:10px;margin-top:3px}.temp-chart{height:34px;flex:0 0 34px;margin:-1px 3px 5px}.days{display:flex;height:calc(100% - 20px);gap:7px}.day{flex:1;min-width:0;padding:8px 4px;background:#20344c;border-radius:10px;text-align:center}.day-name{color:#aebed0;font-size:11px}.day-icon{font-size:21px;margin:5px 0 2px}.day-temps{font-size:16px;white-space:nowrap}.day-rain,.day-uv{font-size:10px;margin-top:4px;color:#aebed0}.footer{color:#71869e;font-size:9px;line-height:1.3;padding:3px 7px 0;flex:0 0 23px;white-space:nowrap;overflow:hidden}.status{color:#b4c7db;font-size:10px;margin-top:7px}.error{color:#ffd18b}@media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:10px}.wrap{height:auto;min-height:100%}.top{height:auto;flex-basis:auto;min-height:58px}.toprow{height:auto;min-height:0;flex-direction:column}.current{flex:0 0 auto;min-height:210px}.metrics{flex:0 0 auto;min-height:190px}.warnings{flex:0 0 auto;min-height:65px}.hourly{flex:0 0 205px}.daily{flex:0 0 160px}.footer{white-space:normal;flex-basis:auto;padding:8px}.metric{width:33.333%}}
 </style>
 </head>
 <body>
@@ -79,46 +25,29 @@ a:focus, a:hover { text-decoration:underline; }
   </div>
 
   <div class="grid">
-    <section class="card current">
-      <div class="section-title">Current conditions · model estimate</div>
-      <div class="big-temp" id="temperature">--°</div>
-      <div class="condition" id="condition">Loading weather…</div>
-      <div class="subtle" id="feels">Feels like --°C</div>
-      <div class="status" id="updated">Connecting to weather service…</div>
-    </section>
-
-    <section class="card metrics">
-      <div class="section-title">Weather details</div>
-      <div class="metric-grid">
-        <div class="metric"><div class="metric-label">Humidity</div><div class="metric-value" id="humidity">--%</div></div>
-        <div class="metric"><div class="metric-label">Wind</div><div class="metric-value" id="wind">--</div></div>
-        <div class="metric"><div class="metric-label">Wind direction</div><div class="metric-value" id="direction">--</div></div>
-        <div class="metric"><div class="metric-label">Rain now</div><div class="metric-value" id="rain">-- mm</div></div>
-        <div class="metric"><div class="metric-label">UV now</div><div class="metric-value" id="uv">--</div></div>
-        <div class="metric"><div class="metric-label">Cloud cover</div><div class="metric-value" id="cloud">--%</div></div>
-      </div>
-    </section>
-
-    <section class="card warnings">
-      <div class="warning-row">
-        <div>
-          <div class="section-title">Official weather warnings</div>
-          <div class="warning-title">Check Queensland BOM warnings</div>
-          <div class="warning-copy">For severe thunderstorms, damaging winds, heavy rainfall and other official warnings, open the Bureau of Meteorology's live warning page. This dashboard does not independently verify active warnings.</div>
+    <div class="toprow">
+      <section class="card current">
+        <div class="section-title">Current conditions · forecast estimate</div>
+        <div class="hero-icon" id="heroIcon">☀</div>
+        <div class="big-temp" id="temperature">--°</div>
+        <div class="condition" id="condition">Loading weather…</div>
+        <div class="hero-bottom"><div class="subtle" id="feels">Feels like --°C</div><div class="status" id="updated">Connecting…</div></div>
+      </section>
+      <section class="card metrics">
+        <div class="section-title">Weather details</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-label">HUMIDITY</div><div class="metric-value" id="humidity">--%</div></div>
+          <div class="metric"><div class="metric-label">WIND</div><div class="metric-value" id="wind">--</div></div>
+          <div class="metric"><div class="metric-label">WIND DIRECTION</div><div class="metric-value" id="direction">--</div></div>
+          <div class="metric"><div class="metric-label">RAIN NOW</div><div class="metric-value" id="rain">-- mm</div></div>
+          <div class="metric"><div class="metric-label">UV INDEX</div><div class="metric-value" id="uv">--</div></div>
+          <div class="metric"><div class="metric-label">CLOUD COVER</div><div class="metric-value" id="cloud">--%</div></div>
         </div>
-        <div style="padding:10px 0"><a class="pill" href="https://www.bom.gov.au/qld/warnings/" target="_blank">Open BOM warnings ↗</a></div>
-      </div>
-    </section>
-
-    <section class="card hourly">
-      <div class="section-title">Next 6 hours</div>
-      <div class="hours" id="hours"><div class="subtle">Loading hourly forecast…</div></div>
-    </section>
-
-    <section class="card daily">
-      <div class="section-title">7-day forecast</div>
-      <div class="days" id="days"><div class="subtle">Loading daily forecast…</div></div>
-    </section>
+      </section>
+    </div>
+    <section class="card warnings"><div class="warning-row"><div><div class="section-title">BOM WEATHER WARNINGS</div><div class="warning-title">Official Queensland alerts</div><div class="warning-copy">Severe weather warnings and advice.</div></div><a class="pill" href="https://www.bom.gov.au/qld/warnings/" target="_blank">Open BOM ↗</a></div></section>
+    <section class="card hourly"><div class="section-title">Next 6 hours · temperature trend</div><div class="temp-chart" id="temperatureChart"></div><div class="hours" id="hours"><div class="subtle">Loading hourly forecast…</div></div></section>
+    <section class="card daily"><div class="section-title">7-day outlook</div><div class="days" id="days"><div class="subtle">Loading daily forecast…</div></div></section>
   </div>
   <div class="footer">
     Forecast data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> · Weather model estimates, not direct BOM station observations. UV and forecast values are model forecast data and may change.<br>
@@ -187,6 +116,7 @@ a:focus, a:hover { text-decoration:underline; }
     var daily = data.daily || {};
     put("temperature", Math.round(c.temperature_2m) + "°");
     put("condition", desc(c.weather_code));
+    put("heroIcon", icon(c.weather_code));
     put("feels", "Feels like " + Math.round(c.apparent_temperature) + "°C");
     put("humidity", Math.round(c.relative_humidity_2m) + "%");
     put("wind", Math.round(c.wind_speed_10m) + " km/h");
@@ -220,6 +150,13 @@ a:focus, a:hover { text-decoration:underline; }
         '<div class="hour-uv">UV ' + (uv === null ? "--" : Number(uv).toFixed(1)) + '</div></div>';
     }
     put("hours", hourHtml || '<div class="subtle">Hourly forecast unavailable.</div>');
+    var chartValues = [];
+    for (var q=start; q<Math.min(start+6,h.time.length); q++) chartValues.push(Number(h.temperature_2m[q]));
+    if (chartValues.length > 1) {
+      var minT=Math.min.apply(null,chartValues)-1, maxT=Math.max.apply(null,chartValues)+1, pts=[];
+      for (var z=0; z<chartValues.length; z++) pts.push((8+z*184/(chartValues.length-1))+","+(27-(chartValues[z]-minT)/(maxT-minT)*20));
+      put("temperatureChart", '<svg width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#8dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="32" x2="200" y2="32" stroke="#344a63" stroke-width="1"/></svg>');
+    }
 
     var dayHtml = "";
     for (var k=0; k<daily.time.length; k++) {
