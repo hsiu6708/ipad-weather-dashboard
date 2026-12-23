@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101b2b">
+<title>Rochedale South Weather Board</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin:0; min-height:100%; background:#101b2b; color:#f4f7fb; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+body { padding:18px; }
+.wrap { max-width:1180px; margin:0 auto; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; margin-bottom:18px; }
+.brand { color:#9eafc4; font-size:13px; letter-spacing:2px; text-transform:uppercase; }
+.place { font-size:25px; font-weight:600; margin-top:5px; }
+.clock { text-align:right; }
+.time { font-size:35px; font-weight:300; letter-spacing:1px; }
+.date { color:#aab8ca; font-size:14px; margin-top:2px; }
+.grid { display:flex; flex-wrap:wrap; margin:-7px; }
+.card { background:#1b2a3e; border:1px solid #2a3b51; border-radius:15px; padding:17px; margin:7px; min-width:0; }
+.current { flex:1 1 290px; }
+.metrics { flex:2 1 420px; }
+.warnings { flex:1 1 100%; }
+.hourly { flex:1 1 100%; }
+.daily { flex:1 1 100%; }
+.section-title { color:#aebed0; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:13px; }
+.big-temp { font-size:66px; line-height:1; font-weight:300; margin:8px 0; }
+.condition { font-size:18px; color:#d7e1ec; }
+.subtle { color:#9eafc4; font-size:13px; }
+.metric-grid { display:flex; flex-wrap:wrap; }
+.metric { width:50%; padding:10px 8px 10px 0; border-bottom:1px solid #2c3d52; }
+.metric-label { color:#9eafc4; font-size:12px; }
+.metric-value { font-size:21px; margin-top:4px; }
+.warning-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.warning-title { font-size:18px; font-weight:600; }
+.warning-copy { color:#aebed0; font-size:13px; line-height:1.5; margin-top:7px; }
+a { color:#9dd5ff; text-decoration:none; }
+a:focus, a:hover { text-decoration:underline; }
+.hours { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:5px; }
+.hour { flex:0 0 112px; padding:10px 8px; margin-right:8px; background:#22344a; border-radius:11px; text-align:center; }
+.hour-time { color:#aebed0; font-size:12px; }
+.hour-icon { font-size:25px; margin:9px 0 5px; }
+.hour-temp { font-size:22px; }
+.hour-rain { color:#9dd5ff; font-size:12px; margin-top:7px; }
+.hour-uv { color:#f4d18a; font-size:12px; margin-top:4px; }
+.days { display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.day { flex:1 0 120px; padding:10px 9px; margin-right:8px; background:#22344a; border-radius:11px; text-align:center; }
+.day-name { color:#aebed0; font-size:13px; }
+.day-icon { font-size:25px; margin:10px 0; }
+.day-temps { font-size:18px; }
+.day-rain, .day-uv { font-size:12px; margin-top:6px; color:#aebed0; }
+.footer { color:#8193a9; font-size:11px; line-height:1.5; padding:14px 5px 5px; }
+.status { color:#aebed0; font-size:12px; margin-top:8px; }
+.pill { display:inline-block; background:#2a4058; color:#d8e6f4; padding:6px 9px; border-radius:20px; font-size:11px; }
+.error { color:#ffd18b; }
+@media (max-width:600px) {
+ body { padding:11px; }
+ .place { font-size:21px; }
+ .time { font-size:29px; }
+ .card { padding:14px; margin:5px; }
+ .grid { margin:-5px; }
+ .big-temp { font-size:58px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">Weather board</div>
+      <div class="place">Rochedale South <span class="pill">QLD · Australia</span></div>
+    </div>
+    <div class="clock">
+      <div class="time" id="clock">--:--</div>
+      <div class="date" id="date">Loading date…</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card current">
+      <div class="section-title">Current conditions · model estimate</div>
+      <div class="big-temp" id="temperature">--°</div>
+      <div class="condition" id="condition">Loading weather…</div>
+      <div class="subtle" id="feels">Feels like --°C</div>
+      <div class="status" id="updated">Connecting to weather service…</div>
+    </section>
+
+    <section class="card metrics">
+      <div class="section-title">Weather details</div>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-label">Humidity</div><div class="metric-value" id="humidity">--%</div></div>
+        <div class="metric"><div class="metric-label">Wind</div><div class="metric-value" id="wind">--</div></div>
+        <div class="metric"><div class="metric-label">Wind direction</div><div class="metric-value" id="direction">--</div></div>
+        <div class="metric"><div class="metric-label">Rain now</div><div class="metric-value" id="rain">-- mm</div></div>
+        <div class="metric"><div class="metric-label">UV now</div><div class="metric-value" id="uv">--</div></div>
+        <div class="metric"><div class="metric-label">Cloud cover</div><div class="metric-value" id="cloud">--%</div></div>
+      </div>
+    </section>
+
+    <section class="card warnings">
+      <div class="warning-row">
+        <div>
+          <div class="section-title">Official weather warnings</div>
+          <div class="warning-title">Check Queensland BOM warnings</div>
+          <div class="warning-copy">For severe thunderstorms, damaging winds, heavy rainfall and other official warnings, open the Bureau of Meteorology's live warning page. This dashboard does not independently verify active warnings.</div>
+        </div>
+        <div style="padding:10px 0"><a class="pill" href="https://www.bom.gov.au/qld/warnings/" target="_blank">Open BOM warnings ↗</a></div>
+      </div>
+    </section>
+
+    <section class="card hourly">
+      <div class="section-title">Next 6 hours</div>
+      <div class="hours" id="hours"><div class="subtle">Loading hourly forecast…</div></div>
+    </section>
+
+    <section class="card daily">
+      <div class="section-title">7-day forecast</div>
+      <div class="days" id="days"><div class="subtle">Loading daily forecast…</div></div>
+    </section>
+  </div>
+  <div class="footer">
+    Forecast data: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> · Weather model estimates, not direct BOM station observations. UV and forecast values are model forecast data and may change.<br>
+    Official Australian warnings: <a href="https://www.bom.gov.au/qld/warnings/" target="_blank">Bureau of Meteorology (BOM)</a> · Location set to Rochedale South (approx. coordinates).<br>
+    <span id="refresh">Refreshes automatically every 20 minutes.</span>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var lat = -27.596;
+  var lon = 153.123;
+  var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+    "&longitude=" + lon +
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
+    "&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,uv_index,wind_speed_10m" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset" +
+    "&forecast_days=7&timezone=Australia%2FBrisbane&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm";
+  var labels = {
+    0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",
+    45:"Fog",48:"Depositing rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",
+    56:"Freezing drizzle",57:"Heavy freezing drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",
+    66:"Freezing rain",67:"Heavy freezing rain",71:"Slight snow",73:"Moderate snow",75:"Heavy snow",
+    77:"Snow grains",80:"Rain showers",81:"Moderate showers",82:"Violent showers",
+    85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Thunderstorm with heavy hail"
+  };
+  var symbols = {0:"☀",1:"◐",2:"◑",3:"☁",45:"≋",48:"≋",51:"☂",53:"☂",55:"☂",61:"☂",63:"☂",65:"☂",80:"☂",81:"☂",82:"☂",95:"⚡",96:"⚡",99:"⚡"};
+  function byId(id) { return document.getElementById(id); }
+  function put(id, value) { byId(id).innerHTML = value; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function updateClock() {
+    var d = new Date();
+    put("clock", pad(d.getHours()) + ":" + pad(d.getMinutes()));
+    var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    put("date", days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear());
+  }
+  function desc(code) { return labels[code] || "Conditions"; }
+  function icon(code) { return symbols[code] || "·"; }
+  function direction(deg) {
+    var dirs = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+    return dirs[Math.round(deg / 22.5) % 16];
+  }
+  function shortDay(s, index) {
+    if (index === 0) return "Today";
+    if (index === 1) return "Tomorrow";
+    var p = s.split("-");
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()];
+  }
+  function loadWeather() {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", weatherUrl, true);
+    xhr.timeout = 15000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try { render(JSON.parse(xhr.responseText)); }
+          catch (e) { put("updated", '<span class="error">Could not read weather data. Retrying later.</span>'); }
+        } else {
+          put("updated", '<span class="error">Weather service unavailable. Check your internet connection.</span>');
+        }
+      }
+    };
+    xhr.ontimeout = function () { put("updated", '<span class="error">Weather request timed out. Retrying later.</span>'); };
+    xhr.onerror = function () { put("updated", '<span class="error">Could not connect to weather service.</span>'); };
+    xhr.send(null);
+  }
+  function render(data) {
+    var c = data.current || {};
+    var h = data.hourly || {};
+    var daily = data.daily || {};
+    put("temperature", Math.round(c.temperature_2m) + "°");
+    put("condition", desc(c.weather_code));
+    put("feels", "Feels like " + Math.round(c.apparent_temperature) + "°C");
+    put("humidity", Math.round(c.relative_humidity_2m) + "%");
+    put("wind", Math.round(c.wind_speed_10m) + " km/h");
+    put("direction", direction(c.wind_direction_10m) + " (" + Math.round(c.wind_direction_10m) + "°)");
+    put("rain", Number(c.precipitation || 0).toFixed(1) + " mm");
+    var uvNow = "--";
+    if (h.time && h.uv_index) {
+      var ci = h.time.indexOf(c.time);
+      if (ci >= 0) uvNow = Number(h.uv_index[ci]).toFixed(1);
+    }
+    put("uv", uvNow);
+    put("cloud", Math.round(c.cloud_cover) + "%");
+    put("updated", "Forecast model time: " + (c.time ? c.time.replace("T"," ") : "available") + " · Page refreshed " + pad(new Date().getHours()) + ":" + pad(new Date().getMinutes()));
+
+    var start = 0;
+    if (h.time && c.time) {
+      for (var i=0; i<h.time.length; i++) {
+        if (h.time[i] >= c.time) { start = i; break; }
+      }
+    }
+    var hourHtml = "";
+    for (var j=start; j<Math.min(start+6, h.time.length); j++) {
+      var time = h.time[j].substring(11,16);
+      var code = h.weather_code[j];
+      var rainChance = h.precipitation_probability ? h.precipitation_probability[j] : null;
+      var uv = h.uv_index ? h.uv_index[j] : null;
+      hourHtml += '<div class="hour"><div class="hour-time">' + (j===start ? "Now" : time) + '</div>' +
+        '<div class="hour-icon">' + icon(code) + '</div><div class="hour-temp">' + Math.round(h.temperature_2m[j]) + '°</div>' +
+        '<div class="subtle">' + desc(code) + '</div>' +
+        '<div class="hour-rain">Rain ' + (rainChance === null ? "--" : Math.round(rainChance) + "%") + '</div>' +
+        '<div class="hour-uv">UV ' + (uv === null ? "--" : Number(uv).toFixed(1)) + '</div></div>';
+    }
+    put("hours", hourHtml || '<div class="subtle">Hourly forecast unavailable.</div>');
+
+    var dayHtml = "";
+    for (var k=0; k<daily.time.length; k++) {
+      var dc = daily.weather_code[k];
+      var maxUv = daily.uv_index_max ? daily.uv_index_max[k] : null;
+      var rainMax = daily.precipitation_probability_max ? daily.precipitation_probability_max[k] : null;
+      dayHtml += '<div class="day"><div class="day-name">' + shortDay(daily.time[k], k) + '</div>' +
+        '<div class="day-icon">' + icon(dc) + '</div><div class="subtle">' + desc(dc) + '</div>' +
+        '<div class="day-temps">' + Math.round(daily.temperature_2m_max[k]) + '° <span class="subtle">/ ' + Math.round(daily.temperature_2m_min[k]) + '°</span></div>' +
+        '<div class="day-rain">Rain ' + (rainMax === null ? "--" : Math.round(rainMax) + "%") + '</div>' +
+        '<div class="day-uv">Max UV ' + (maxUv === null ? "--" : Number(maxUv).toFixed(1)) + '</div></div>';
+    }
+    put("days", dayHtml || '<div class="subtle">7-day forecast unavailable.</div>');
+  }
+  updateClock();
+  window.setInterval(updateClock, 15000);
+  loadWeather();
+  window.setInterval(loadWeather, 1200000);
+}());
+</script>
+</body>
+</html>
