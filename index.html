@@ -17,12 +17,12 @@ body{padding:10px}
 .header{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 5px}
 .place{font-size:20px;font-weight:600}.subplace{font-size:10px;color:#aab7cc;margin-left:8px}
 .clock{text-align:right;font-size:22px;font-weight:300;letter-spacing:1px}.date{font-size:10px;color:#aab7cc}
-.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
-.toprow{height:43%;min-height:0;display:flex;gap:7px}
-.bottomrow{height:29%;min-height:0;display:flex;gap:7px}
+.main{flex:1 1 auto;min-height:0;height:0;display:flex;flex-direction:column;gap:7px}
+.toprow{height:auto;flex:0 0 43%;min-height:0;display:flex;gap:7px}
+.bottomrow{height:auto;flex:0 0 29%;min-height:0;display:flex;gap:7px}
 .card{min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(195,211,238,.12);border-radius:12px;background:linear-gradient(145deg,#263653,#1b2943);box-shadow:0 4px 14px rgba(0,0,0,.13);padding:10px 12px}
-.hero{flex:0 0 38%;background:linear-gradient(145deg,#354767,#293956 58%,#202f4c);position:relative}
-.hourly{flex:1;display:flex;flex-direction:column}
+.hero{display:block;flex:0 0 38%;background:linear-gradient(145deg,#354767,#293956 58%,#202f4c);position:relative}
+.hourly{display:flex;flex:1 1 0;flex-direction:column}
 .cardtitle{font-size:10px;color:#c1cce0;letter-spacing:1px;font-weight:600;text-transform:uppercase;margin-bottom:7px}
 .hero-layout{display:flex;justify-content:space-between;align-items:flex-start}
 .temp{font-size:52px;line-height:1;font-weight:300;letter-spacing:-2px;margin:8px 0 2px}
@@ -45,13 +45,13 @@ body{padding:10px}
 .windrow{display:flex;align-items:center;gap:10px}
 .compass{width:48px;height:48px;border:1px solid #8293ae;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e2e9f3;font-size:12px;position:relative;flex:0 0 48px}
 .needle{position:absolute;width:2px;height:18px;background:#e7d58d;top:5px;left:22px;transform-origin:bottom center}
-.dayscard{height:22%;min-height:0;flex:0 0 22%;display:flex;flex-direction:column}
+.dayscard{height:auto;min-height:0;flex:0 0 22%;display:flex;flex-direction:column}
 .days{display:flex;gap:5px;flex:1;min-height:0}
 .day{flex:1;min-width:0;border-radius:8px;background:rgba(11,23,42,.22);padding:6px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .dayname{font-size:10px;color:#c6d1e1}.dayicon{font-size:17px;margin:3px 0}.daytemp{font-size:12px}.dayrain,.dayuv{font-size:9px;color:#b7c5d9;margin-top:2px}
 .footer{height:13px;flex:0 0 13px;font-size:8px;color:#8494ad;padding:0 4px;white-space:nowrap;overflow:hidden}
 a{color:#d4e9ff;text-decoration:none}
-@media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:8px}.wrap{height:auto;min-height:100%}.header{height:auto;min-height:35px}.main{display:block}.toprow,.bottomrow{height:auto;display:flex;flex-direction:column}.hero{min-height:190px}.hourly{min-height:220px}.bottomrow .card{min-height:135px}.dayscard{height:180px;margin-top:7px}.footer{height:auto;white-space:normal;padding:7px}.bottomrow{gap:0}}
+@media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:8px}.wrap{height:auto;min-height:100%}.header{height:auto;min-height:35px}.main{display:block;height:auto}.toprow,.bottomrow{height:auto;flex:none;display:flex;flex-direction:column}.hero{min-height:190px}.hourly{min-height:220px}.bottomrow .card{min-height:135px}.dayscard{height:180px;margin-top:7px}.footer{height:auto;white-space:normal;padding:7px}.bottomrow{gap:0}}
 </style>
 </head>
 <body>
