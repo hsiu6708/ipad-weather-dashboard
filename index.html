@@ -52,6 +52,31 @@ body{padding:10px}
 .footer{height:13px;flex:0 0 13px;font-size:8px;color:#8494ad;padding:0 4px;white-space:nowrap;overflow:hidden}
 a{color:#d4e9ff;text-decoration:none}
 @media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:8px}.wrap{height:auto;min-height:100%}.header{height:auto;min-height:35px}.main{display:block;height:auto}.toprow,.bottomrow{height:auto;flex:none;display:flex;flex-direction:column}.hero{min-height:190px}.hourly{min-height:220px}.bottomrow .card{min-height:135px}.dayscard{height:180px;margin-top:7px}.footer{height:auto;white-space:normal;padding:7px}.bottomrow{gap:0}}
+
+/* Robust fixed-panel layout for legacy iOS Safari */
+@media (orientation:landscape) and (min-width:701px) {
+  .wrap{position:relative;height:100%;display:block}
+  .alert{position:absolute;top:0;left:0;right:0}
+  .header{position:absolute;top:34px;left:0;right:0}
+  .main{position:absolute;top:75px;bottom:20px;left:0;right:0;height:auto;min-height:0;display:block}
+  .toprow{position:absolute;top:0;left:0;right:0;height:43%;display:block}
+  .hero{position:absolute;left:0;top:0;bottom:0;width:38%;height:auto}
+  .hourly{position:absolute;right:0;top:0;bottom:0;width:calc(62% - 7px);height:auto}
+  .bottomrow{position:absolute;left:0;right:0;top:calc(43% + 7px);height:29%;display:block}
+  .bottomrow .card{position:absolute;top:0;bottom:0;width:calc(25% - 6px);height:auto}
+  .bottomrow .card:nth-child(1){left:0}
+  .bottomrow .card:nth-child(2){left:25%}
+  .bottomrow .card:nth-child(3){left:50%}
+  .bottomrow .card:nth-child(4){right:0}
+  .dayscard{position:absolute;left:0;right:0;top:calc(72% + 14px);bottom:0;height:auto}
+}
+@media (orientation:portrait),(max-width:700px) {
+  .wrap{position:static;display:flex;height:auto}
+  .alert,.header,.main{position:static}
+  .main{display:block;height:auto}
+  .toprow,.bottomrow{position:static;display:flex;height:auto}
+  .hero,.hourly,.bottomrow .card,.dayscard{position:static;width:auto;height:auto}
+}
 </style>
 </head>
 <body>
