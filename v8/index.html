@@ -11,67 +11,67 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06295b;color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 body{padding:10px}
-#app{height:100%;width:100%;max-width:1500px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.header{height:6%;min-height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
-.brand{font-size:clamp(14px,2.2vw,25px);font-weight:700;letter-spacing:.2px}
-.place{font-size:clamp(9px,1.15vw,13px);color:#b9d4f5;margin-left:10px}
-.datetime{text-align:right;font-size:clamp(10px,1.3vw,15px);color:#e1edff}
-.alert{height:7%;min-height:34px;max-height:56px;flex:0 0 7%;border:1px solid rgba(255,203,67,.65);border-radius:12px;background:linear-gradient(90deg,rgba(126,91,16,.58),rgba(57,62,83,.78));display:flex;align-items:center;padding:0 13px;gap:10px;overflow:hidden}
+#app{height:100%;width:100%;max-width:1500px;margin:0 auto;display:flex;flex-direction:column}
+.header{height:6%;min-height:34px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.brand{font-size:23px;font-weight:700;letter-spacing:.2px}
+.place{font-size:12px;color:#b9d4f5;margin-left:10px}
+.datetime{text-align:right;font-size:13px;color:#e1edff}
+.alert{margin-bottom:8px;height:7%;min-height:34px;max-height:56px;flex:0 0 7%;border:1px solid rgba(255,203,67,.65);border-radius:12px;background:linear-gradient(90deg,rgba(126,91,16,.58),rgba(57,62,83,.78));display:flex;align-items:center;padding:0 13px;gap:10px;overflow:hidden}
 .alert.clear{border-color:rgba(111,190,167,.4);background:rgba(26,91,91,.35)}
-.alertIcon{font-size:clamp(17px,2.4vw,27px);color:#ffd02f}
-.alertTitle{font-weight:700;color:#ffda39;font-size:clamp(10px,1.45vw,16px);white-space:nowrap}
-.alertText{font-size:clamp(9px,1.2vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0f4fc}
-.main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-.top{height:69%;min-height:0;display:flex;gap:8px}
-.panel{min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(119,181,255,.34);border-radius:16px;background:linear-gradient(145deg,rgba(22,83,157,.93),rgba(5,39,91,.96));box-shadow:0 5px 15px rgba(0,0,0,.16);padding:clamp(8px,1.15vw,14px)}
-.hero{flex:0 0 41%;display:flex;flex-direction:column;justify-content:space-between}
+.alertIcon{font-size:25px;color:#ffd02f}
+.alertTitle{font-weight:700;color:#ffda39;font-size:15px;white-space:nowrap}
+.alertText{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0f4fc}
+.main{flex:1;min-height:0;display:flex;flex-direction:column}
+.top{height:69%;min-height:0;display:flex;margin-bottom:8px}
+.panel{min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(119,181,255,.34);border-radius:16px;background:linear-gradient(145deg,rgba(22,83,157,.93),rgba(5,39,91,.96));box-shadow:0 5px 15px rgba(0,0,0,.16);padding:12px}
+.top>.panel,.top>.middle,.bottom>.panel{margin-right:8px}.top>.right,.bottom>.daysPanel{margin-right:0}.middle>.panel,.right>.panel{margin-bottom:8px}.middle>.panel:last-child,.right>.panel:last-child{margin-bottom:0}\n.hero{flex:0 0 41%;display:flex;flex-direction:column;justify-content:space-between}
 .heroTop{display:flex;align-items:center;justify-content:space-around;min-height:0;flex:1}
-.sunIcon{font-size:clamp(42px,7vw,82px);line-height:1}
+.sunIcon{font-size:72px;line-height:1}
 .tempWrap{text-align:left}
-.temp{font-size:clamp(42px,7.3vw,86px);font-weight:700;line-height:1;letter-spacing:-3px;white-space:nowrap}
+.temp{font-size:75px;font-weight:700;line-height:1;letter-spacing:-3px;white-space:nowrap}
 .temp small{font-size:.42em;font-weight:500;letter-spacing:0}
-.feels{font-size:clamp(11px,1.7vw,19px);font-weight:600;color:#d7e8ff;margin-top:7px}
-.condition{font-size:clamp(12px,1.9vw,22px);font-weight:600;margin-top:8px}
+.feels{font-size:17px;font-weight:600;color:#d7e8ff;margin-top:7px}
+.condition{font-size:19px;font-weight:600;margin-top:8px}
 .metrics{border-top:1px solid rgba(203,226,255,.28);padding-top:10px;display:flex;justify-content:space-around;gap:3px}
 .metric{text-align:center;flex:1;min-width:0;border-right:1px solid rgba(203,226,255,.2)}
 .metric:last-child{border:0}
-.metricIcon{font-size:clamp(16px,2.3vw,26px)}
-.metricValue{font-size:clamp(11px,1.65vw,19px);font-weight:700;margin-top:3px;white-space:nowrap}
-.metricLabel{font-size:clamp(8px,1.05vw,12px);color:#c4dcfb;margin-top:2px;white-space:nowrap}
-.middle{flex:1;display:flex;flex-direction:column;gap:8px}
+.metricIcon{font-size:24px}
+.metricValue{font-size:17px;font-weight:700;margin-top:3px;white-space:nowrap}
+.metricLabel{font-size:11px;color:#c4dcfb;margin-top:2px;white-space:nowrap}
+.middle{flex:1;display:flex;flex-direction:column}
 .chartPanel{flex:1;display:flex;flex-direction:column}
-.panelTitle{font-size:clamp(10px,1.35vw,15px);font-weight:700;color:#f3f7ff;margin-bottom:6px;white-space:nowrap}
+.panelTitle{font-size:14px;font-weight:700;color:#f3f7ff;margin-bottom:6px;white-space:nowrap}
 .chartArea{flex:1;min-height:0;width:100%}
 .chartArea svg{width:100%;height:100%;display:block}
-.right{flex:0 0 20%;display:flex;flex-direction:column;gap:8px}
+.right{flex:0 0 20%;display:flex;flex-direction:column}
 .right .panel{flex:1}
-.sunTimes{display:flex;justify-content:space-between;font-size:clamp(9px,1.15vw,13px);color:#dceaff;margin-top:2px}
+.sunTimes{display:flex;justify-content:space-between;font-size:12px;color:#dceaff;margin-top:2px}
 .sunGraphic{height:65%;min-height:35px}
 .sunGraphic svg{width:100%;height:100%}
-.uvNumber{font-size:clamp(28px,4vw,46px);font-weight:700;text-align:center;line-height:1.1}
-.uvLevel{text-align:center;font-size:clamp(10px,1.3vw,15px);font-weight:700;color:#ffd35b}
+.uvNumber{font-size:41px;font-weight:700;text-align:center;line-height:1.1}
+.uvLevel{text-align:center;font-size:13px;font-weight:700;color:#ffd35b}
 .uvGauge{height:52%;min-height:32px}
 .uvGauge svg{height:100%;width:100%}
-.bottom{height:27%;min-height:0;display:flex;gap:8px}
+.bottom{height:27%;min-height:0;display:flex}
 .rainPanel{flex:0 0 25%;display:flex;flex-direction:column}
-.rainTotal{font-size:clamp(17px,2.5vw,28px);font-weight:700}
-.rainNote{font-size:clamp(8px,1vw,11px);color:#bdd7f8}
+.rainTotal{font-size:26px;font-weight:700}
+.rainNote{font-size:10px;color:#bdd7f8}
 .rainBars{display:flex;align-items:flex-end;justify-content:space-around;gap:4px;flex:1;min-height:0;padding:5px 2px 0}
 .rainBarCol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
 .rainBar{width:65%;max-width:20px;border-radius:4px 4px 1px 1px;background:linear-gradient(#61d2ff,#1689d5);min-height:2px}
-.rainTime{font-size:clamp(7px,.85vw,10px);color:#c8ddf7;margin-top:3px}
+.rainTime{font-size:9px;color:#c8ddf7;margin-top:3px}
 .windPanel{flex:0 0 19%}
-.windValue{font-size:clamp(18px,2.6vw,30px);font-weight:700}
-.windSub{font-size:clamp(9px,1.1vw,13px);color:#c4dcfb;margin-top:4px}
-.compass{display:inline-block;border:1px solid rgba(213,233,255,.6);border-radius:50%;width:clamp(36px,5vw,55px);height:clamp(36px,5vw,55px);text-align:center;line-height:clamp(36px,5vw,55px);font-size:clamp(10px,1.3vw,15px);margin-right:8px;vertical-align:middle;position:relative}
+.windValue{font-size:27px;font-weight:700}
+.windSub{font-size:11px;color:#c4dcfb;margin-top:4px}
+.compass{display:inline-block;border:1px solid rgba(213,233,255,.6);border-radius:50%;width:51px;height:51px;text-align:center;line-height:51px;font-size:13px;margin-right:8px;vertical-align:middle;position:relative}
 .compass:after{content:"";position:absolute;left:50%;top:8%;height:42%;width:2px;background:#ffd54f;transform-origin:bottom center}
 .daysPanel{flex:1;display:flex;flex-direction:column}
 .days{display:flex;gap:5px;flex:1;min-height:0}
 .day{flex:1;min-width:0;border:1px solid rgba(133,190,255,.2);border-radius:10px;background:rgba(3,31,76,.35);display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:4px 2px;text-align:center}
-.dayName{font-size:clamp(8px,1.05vw,12px);font-weight:700}
-.dayIcon{font-size:clamp(17px,2.3vw,26px);line-height:1.1}
-.dayTemp{font-size:clamp(9px,1.25vw,14px);font-weight:700;white-space:nowrap}
-.dayRain{font-size:clamp(7px,.9vw,10px);color:#bde7ff}
+.dayName{font-size:11px;font-weight:700}
+.dayIcon{font-size:24px;line-height:1.1}
+.dayTemp{font-size:13px;font-weight:700;white-space:nowrap}
+.dayRain{font-size:9px;color:#bde7ff}
 .footer{height:12px;flex:0 0 12px;font-size:8px;color:#91b4dc;padding:0 4px;white-space:nowrap;overflow:hidden}
 a{color:#cce8ff;text-decoration:none}
 @media (max-width:700px),(orientation:portrait){
@@ -84,7 +84,7 @@ a{color:#cce8ff;text-decoration:none}
  .top{height:auto;display:flex;flex-direction:column}
  .hero{min-height:210px}
  .middle{min-height:280px}
- .right{display:flex;flex-direction:row;min-height:150px}
+ .right{display:flex;flex-direction:row;min-height:150px}.top>.panel,.top>.middle,.bottom>.panel{margin-right:0}.middle>.panel,.right>.panel{margin-bottom:0}.bottom>.panel{margin-bottom:8px}
  .right .panel{min-width:0}
  .bottom{height:auto;display:flex;flex-wrap:wrap}
  .rainPanel,.windPanel{min-height:130px;flex:1 1 40%}
