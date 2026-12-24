@@ -2,7 +2,7 @@ name: Update weather data
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -25,7 +25,66 @@ jobs:
         run: |
           curl --fail --silent --show-error --location \
             "https://api.open-meteo.com/v1/forecast?latitude=-27.596&longitude=153.123&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,uv_index,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&forecast_days=7&timezone=Australia%2FBrisbane&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm" \
-            --output weather.json
+            --output open_meteo.json
+          python3 -m json.tool open_meteo.json > /dev/null
+
+      - name: Fetch BOM observation and Queensland warnings
+        run: |
+          curl --fail --silent --show-error --location \
+            "https://www.bom.gov.au/fwo/IDQ60901/IDQ60901.94575.json" \
+            --output bom_observation.json
+          curl --fail --silent --show-error --location \
+            "https://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml" \
+            --output bom_warnings.xml
+
+      - name: Combine weather sources
+        run: |
+          python3 - <<'PY'
+          import json, re, xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+
+          with open("open_meteo.json", encoding="utf-8") as f:
+              data = json.load(f)
+          with open("bom_observation.json", encoding="utf-8") as f:
+              raw = json.load(f)
+          rows = raw.get("observations", {}).get("data", [])
+          if rows:
+              r = rows[0]
+              data["bom"] = {
+                  "source": "Bureau of Meteorology",
+                  "station": "Archerfield Airport",
+                  "station_id": "040211",
+                  "observed_at": r.get("local_date_time_full") or r.get("local_date_time"),
+                  "current": {
+                      "temperature": r.get("air_temp"),
+                      "apparent_temperature": r.get("apparent_t"),
+                      "relative_humidity": r.get("rel_hum"),
+                      "wind_direction": r.get("wind_dir"),
+                      "wind_speed_kmh": r.get("wind_spd_kmh"),
+                      "wind_gust_kmh": r.get("gust_kmh"),
+                      "rain_since_9am_mm": r.get("rain_trace"),
+                      "pressure_hpa": r.get("press_qnh")
+                  }
+              }
+
+          warnings = []
+          root = ET.parse("bom_warnings.xml").getroot()
+          for item in root.findall(".//item"):
+              title = item.findtext("title") or "BOM weather warning"
+              link = item.findtext("link") or "https://www.bom.gov.au/qld/warnings/"
+              description = item.findtext("description") or ""
+              description = re.sub(r"<[^>]*>", " ", description)
+              description = re.sub(r"\s+", " ", description).strip()
+              pub_date = item.findtext("pubDate") or ""
+              warnings.append({"title": title.strip(), "description": description[:600], "link": link.strip(), "published": pub_date.strip()})
+          data["bom_warnings"] = {
+              "checked_at": datetime.now(timezone.utc).isoformat(),
+              "feed": "Queensland",
+              "items": warnings[:8]
+          }
+          with open("weather.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+          PY
           python3 -m json.tool weather.json > /dev/null
 
       - name: Publish updated data
@@ -36,6 +95,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Weather data has not changed."
           else
-            git commit -m "Refresh weather data"
+            git commit -m "Refresh BOM and forecast weather data"
             git push
           fi
