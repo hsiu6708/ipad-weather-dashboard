@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#18243d">
+<title>Rochedale South Weather Board · Updated v7</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a30;color:#f5f7fc;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:10px}
+.wrap{height:100%;max-width:1400px;margin:auto;display:flex;flex-direction:column;gap:7px}
+.alert{height:32px;flex:0 0 32px;border-radius:9px;background:linear-gradient(90deg,#a9363e,#d85a59);border:1px solid rgba(255,205,125,.38);display:flex;align-items:center;padding:0 13px;font-size:12px;font-weight:700;letter-spacing:.35px;color:white}.alert.clear{background:linear-gradient(90deg,#254c48,#263f4d);border-color:rgba(130,205,177,.25)}.alert span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alert span{opacity:.85;font-weight:400;margin-left:8px}
+.header{height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:space-between;padding:0 7px}
+.place{font-size:21px;font-weight:650;letter-spacing:.1px}.subplace{font-size:10px;color:#aab7cc;margin-left:9px;letter-spacing:.45px}
+.clock{text-align:right;font-size:23px;font-weight:300;letter-spacing:1px}.date{font-size:10px;color:#c2cde0;letter-spacing:.2px}
+.main{flex:1 1 auto;min-height:0;height:0;display:flex;flex-direction:column;gap:7px}
+.toprow{height:auto;flex:0 0 43%;min-height:0;display:flex;gap:7px}
+.bottomrow{height:auto;flex:0 0 29%;min-height:0;display:flex;gap:7px}
+.card{min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(195,211,238,.12);border-radius:12px;background:linear-gradient(145deg,#263653,#1b2943);box-shadow:0 4px 14px rgba(0,0,0,.13);padding:10px 12px}
+.hero{display:block;flex:0 0 38%;background:linear-gradient(145deg,#354767,#293956 58%,#202f4c);position:relative}
+.hourly{display:flex;flex:1 1 0;flex-direction:column}
+.cardtitle{font-size:10px;color:#c1cce0;letter-spacing:1px;font-weight:600;text-transform:uppercase;margin-bottom:7px}
+.hero-layout{display:flex;justify-content:space-between;align-items:flex-start}
+.temp{font-size:52px;line-height:1;font-weight:300;letter-spacing:-2px;margin:8px 0 2px}
+.unit{font-size:18px;color:#c7d1e2;letter-spacing:0}
+.humidity{font-size:16px;color:#d9e1ee}
+.condition{font-size:13px;color:#e4eaf4;margin-top:5px}
+.feels{font-size:10px;color:#b7c5d9;margin-top:4px}
+.heroicon{font-size:54px;line-height:1;margin:6px 12px 0 0}
+.hero-meta{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;color:#b9c6d9;font-size:9px}
+.hourstrip{display:flex;gap:5px;flex:1;min-height:0}
+.hour{flex:1;min-width:0;background:rgba(11,23,42,.22);border-radius:8px;padding:6px 3px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hourtime{font-size:10px;color:#d5deeb}.houricon{font-size:19px;margin:4px 0}.hourtemp{font-size:14px;font-weight:600}.hourrain{font-size:9px;color:#b5dfff;margin-top:3px}.houruv{font-size:9px;color:#f3d58e;margin-top:2px}
+.chart{width:100%;height:53px;flex:0 0 53px}
+.bottomrow .card{flex:1}
+.sun-times{display:flex;justify-content:space-between;font-size:10px;color:#e0e7f1;margin-top:4px}
+.mini-value{font-size:23px;font-weight:500;margin:2px 0}
+.mini-sub{font-size:9px;color:#aebbd0}
+.uvscale{display:flex;gap:2px;margin:9px 0 5px;height:9px;position:relative}.uvscale i{display:block;flex:1;border-radius:2px;background:#6dba74}.uvscale i:nth-child(2){background:#f0ce52}.uvscale i:nth-child(3){background:#ef984c}.uvscale i:nth-child(4){background:#df6262}.uvscale i:nth-child(5){background:#a66cc1}.uvmarker{position:absolute;top:-4px;left:0;width:3px;height:17px;border:1px solid #fff;background:#18243d;box-shadow:0 0 3px #fff;transform:translateX(-1px)}
+.windrow{display:flex;align-items:center;gap:10px}
+.compass{width:48px;height:48px;border:1px solid #8293ae;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e2e9f3;font-size:12px;position:relative;flex:0 0 48px}
+.needle{position:absolute;width:2px;height:18px;background:#e7d58d;top:5px;left:22px;transform-origin:bottom center}
+.dayscard{height:auto;min-height:0;flex:0 0 22%;display:flex;flex-direction:column}
+.days{display:flex;gap:5px;flex:1;min-height:0}
+.day{flex:1;min-width:0;border-radius:8px;background:rgba(11,23,42,.22);padding:6px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dayname{font-size:10px;color:#c6d1e1}.dayicon{font-size:17px;margin:3px 0}.daytemp{font-size:12px}.dayrain,.dayuv{font-size:9px;color:#b7c5d9;margin-top:2px}
+.footer{height:13px;flex:0 0 13px;font-size:8px;color:#8494ad;padding:0 4px;white-space:nowrap;overflow:hidden}
+a{color:#d4e9ff;text-decoration:none}
+@media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:8px}.wrap{height:auto;min-height:100%}.header{height:auto;min-height:35px}.main{display:block;height:auto}.toprow,.bottomrow{height:auto;flex:none;display:flex;flex-direction:column}.hero{min-height:190px}.hourly{min-height:220px}.bottomrow .card{min-height:135px}.dayscard{height:180px;margin-top:7px}.footer{height:auto;white-space:normal;padding:7px}.bottomrow{gap:0}}
+
+/* Robust fixed-panel layout for legacy iOS Safari */
+@media (orientation:landscape) and (min-width:701px) {
+  .wrap{position:relative;height:100%;display:block}
+  .alert{position:absolute;top:0;left:0;right:0}
+  .header{position:absolute;top:39px;left:0;right:0}
+  .main{position:absolute;top:82px;bottom:20px;left:0;right:0;height:auto;min-height:0;display:block}
+  .toprow{position:absolute;top:0;left:0;right:0;height:43%;display:block}
+  .hero{position:absolute;left:0;top:0;bottom:0;width:38%;height:auto}
+  .hourly{position:absolute;right:0;top:0;bottom:0;width:calc(62% - 7px);height:auto}
+  .bottomrow{position:absolute;left:0;right:0;top:calc(43% + 7px);height:29%;display:block}
+  .bottomrow .card{position:absolute;top:0;bottom:0;width:calc(25% - 6px);height:auto}
+  .bottomrow .card:nth-child(1){left:0}
+  .bottomrow .card:nth-child(2){left:25%}
+  .bottomrow .card:nth-child(3){left:50%}
+  .bottomrow .card:nth-child(4){right:0}
+  .dayscard{position:absolute;left:0;right:0;top:calc(72% + 14px);bottom:0;height:auto}
+}
+@media (orientation:portrait),(max-width:700px) {
+  .wrap{position:static;display:flex;height:auto}
+  .alert,.header,.main{position:static}
+  .main{display:block;height:auto}
+  .toprow,.bottomrow{position:static;display:flex;height:auto}
+  .hero,.hourly,.bottomrow .card,.dayscard{position:static;width:auto;height:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="alert clear" id="warningBanner"><span id="warningTitle">BOM WEATHER WARNINGS</span><span id="warningDetail">Checking Queensland warnings…</span><a id="warningLink" style="margin-left:auto;flex:0 0 auto" href="https://www.bom.gov.au/qld/warnings/" target="_blank">BOM alerts ↗</a></div>
+  <div class="header"><div><span class="place">Rochedale South</span><span class="subplace">QUEENSLAND · AUSTRALIA</span></div><div class="clock"><div id="clock">--:--</div><div class="date" id="date">Loading date…</div></div></div>
+  <div class="main">
+    <div class="toprow">
+      <section class="card hero">
+        <div class="cardtitle">Current conditions · BOM observation + forecast</div>
+        <div class="hero-layout"><div><div><span class="temp" id="temperature">--°</span><span class="unit">C</span></div><div class="humidity" id="humidity">💧 --%</div><div class="condition" id="condition">Loading weather…</div><div class="feels" id="feels">Feels like --°C</div></div><div class="heroicon" id="heroIcon">☀</div></div>
+        <div class="hero-meta"><span id="updated">Loading weather observations and forecast…</span><span id="cloud">Cloud --%</span></div>
+      </section>
+      <section class="card hourly">
+        <div class="cardtitle">Next 6 hours · hourly forecast</div>
+        <div class="chart" id="hourChart"></div>
+        <div class="hourstrip" id="hours"><div class="mini-sub">Loading hourly forecast…</div></div>
+      </section>
+    </div>
+    <div class="bottomrow">
+      <section class="card"><div class="cardtitle">Sunrise & sunset</div><div class="chart" id="sunChart"></div><div class="sun-times"><span id="sunrise">Sunrise --:--</span><span id="sunset">Sunset --:--</span></div></section>
+      <section class="card"><div class="cardtitle">Rainfall · next 6 hours</div><div class="mini-value" id="rainTotal">-- <span style="font-size:11px">mm</span></div><div class="mini-sub">Forecast next 6h · <span id="rainObs">BOM since 9am: -- mm</span></div><div class="chart" id="rainChart"></div></section>
+      <section class="card"><div class="cardtitle">UV index</div><div class="mini-value" id="uv">--</div><div class="mini-sub" id="uvLabel">Current forecast level</div><div class="uvscale"><i></i><i></i><i></i><i></i><i></i><b class="uvmarker" id="uvMarker"></b></div><div class="mini-sub" id="uvMax">Today's maximum UV: --</div></section>
+      <section class="card"><div class="cardtitle">Wind conditions</div><div class="windrow"><div class="compass"><span>N</span><b class="needle" id="needle"></b></div><div><div class="mini-value" id="wind">--</div><div class="mini-sub" id="direction">--</div><div class="mini-sub" id="gust">Gusts --</div></div></div></section>
+    </div>
+    <section class="card dayscard"><div class="cardtitle">7-day forecast</div><div class="days" id="days"><div class="mini-sub">Loading 7-day forecast…</div></div></section>
+  </div>
+  <div class="footer">Current observations: <a href="https://www.bom.gov.au/" target="_blank">BOM</a> Archerfield Airport · Current UV observations courtesy of <a href="https://www.arpansa.gov.au/our-services/monitoring/ultraviolet-radiation-monitoring" target="_blank">ARPANSA</a> (see <a href="https://www.arpansa.gov.au/our-services/monitoring/ultraviolet-radiation-monitoring/ultraviolet-radiation-data-information-developers" target="_blank">data disclaimer</a>) · Forecasts: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>. Nearby station, not exact home conditions. Times in Brisbane local time.</div>
+</div>
+<script type="text/javascript">
+(function(){
+var weatherUrl="../weather.json";
+var labels={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Heavy freezing drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",66:"Freezing rain",67:"Heavy freezing rain",71:"Slight snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Severe thunderstorm"};
+var symbols={0:"☀",1:"🌤",2:"⛅",3:"☁",45:"≋",48:"≋",51:"☂",53:"☂",55:"☂",56:"☂",57:"☂",61:"🌧",63:"🌧",65:"🌧",66:"🌧",67:"🌧",71:"❄",73:"❄",75:"❄",77:"❄",80:"🌦",81:"🌦",82:"🌧",85:"❄",86:"❄",95:"⚡",96:"⛈",99:"⛈"};
+function el(id){return document.getElementById(id)}function put(id,v){el(id).innerHTML=v}function pad(n){return n<10?"0"+n:n}
+function desc(c){return labels[c]||"Conditions"}function icon(c){return symbols[c]||"·"}
+function dir(d){var a=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];return a[Math.round(d/22.5)%16]}
+function dayName(s,i){if(i===0)return"Today";if(i===1)return"Tomorrow";var p=s.split("-");return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Number(p[0]),Number(p[1])-1,Number(p[2])).getDay()]}
+function lineChart(values,color,fill){if(!values||values.length<2)return"";var mn=Math.min.apply(null,values),mx=Math.max.apply(null,values);if(mx===mn)mx=mn+1;var pts=[];for(var i=0;i<values.length;i++)pts.push((5+i*190/(values.length-1))+","+(43-(values[i]-mn)/(mx-mn)*35));var area="5,48 "+pts.join(" ")+" 195,48";return'<svg width="100%" height="53" viewBox="0 0 200 53" preserveAspectRatio="none"><polygon points="'+area+'" fill="'+fill+'" opacity=".22"/><polyline points="'+pts.join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function clock(){var d=new Date();put("clock",pad(d.getHours())+":"+pad(d.getMinutes()));var ds=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ms=["January","February","March","April","May","June","July","August","September","October","November","December"];put("date",ds[d.getDay()]+", "+d.getDate()+" "+ms[d.getMonth()]+" "+d.getFullYear())}
+function load(){var x=new XMLHttpRequest();x.open("GET",weatherUrl+"?_="+new Date().getTime(),true);x.timeout=15000;x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){try{render(JSON.parse(x.responseText))}catch(e){put("updated","Data format error")}}else put("updated","Weather data unavailable (HTTP "+x.status+")")}};x.onerror=function(){put("updated","Could not load weather data")};x.ontimeout=function(){put("updated","Weather data timed out")};x.send(null)}
+function render(d){
+var c=d.current||{},h=d.hourly||{},dy=d.daily||{};
+put("temperature",Math.round(c.temperature_2m)+"°");put("humidity","💧 "+Math.round(c.relative_humidity_2m)+"%");put("condition",desc(c.weather_code));put("heroIcon",icon(c.weather_code));put("feels","Feels like "+Math.round(c.apparent_temperature)+"°C");put("cloud","Cloud "+Math.round(c.cloud_cover)+"%");put("updated","Forecast: "+(c.time||"").replace("T"," "));
+if(d.bom&&d.bom.current){var bc=d.bom.current;function bv(v){return v===null||v===undefined?"--":Math.round(Number(v))}if(bc.temperature!==null)put("temperature",bv(bc.temperature)+"°");if(bc.relative_humidity!==null)put("humidity","Humidity "+bv(bc.relative_humidity)+"%");if(bc.apparent_temperature!==null)put("feels","Feels like "+bv(bc.apparent_temperature)+"°C");if(bc.wind_speed_kmh!==null)put("wind",bv(bc.wind_speed_kmh)+" km/h");if(bc.wind_gust_kmh!==null)put("gust","Gusts "+bv(bc.wind_gust_kmh)+" km/h");if(bc.wind_direction){var bd={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};put("direction",bc.wind_direction+(bd[bc.wind_direction]===undefined?"":" · "+bd[bc.wind_direction]+"°"));if(bd[bc.wind_direction]!==undefined)el("needle").style.transform="rotate("+bd[bc.wind_direction]+"deg)"}var bs=d.bom.observed_at||"";if(bs.length>=12)bs=bs.substring(0,4)+"-"+bs.substring(4,6)+"-"+bs.substring(6,8)+" "+bs.substring(8,10)+":"+bs.substring(10,12);put("updated","BOM · "+d.bom.station+" · "+bs)}
+var wi=d.bom_warnings&&d.bom_warnings.items?d.bom_warnings.items:[],nearby=[];for(var wz=0;wz<wi.length;wz++){if(/brisbane|south east|southeast|logan|redland|ipswich|gold coast|moreton|scenic rim|heatwave/i.test(wi[wz].title+" "+wi[wz].description))nearby.push(wi[wz])}if(nearby.length){el("warningBanner").className="alert";put("warningTitle","⚠ BOM WARNING");put("warningDetail",nearby[0].title+(nearby.length>1?" · +"+(nearby.length-1)+" nearby":""));el("warningLink").href=nearby[0].link||"https://www.bom.gov.au/qld/warnings/"}else{el("warningBanner").className="alert clear";put("warningTitle","BOM QUEENSLAND");put("warningDetail",wi.length?wi.length+" current statewide warnings · none specifically mention SE Queensland":"No active warnings detected in Queensland")}
+put("wind",Math.round(c.wind_speed_10m)+" km/h");put("direction",dir(c.wind_direction_10m)+" · "+Math.round(c.wind_direction_10m)+"°");put("gust","Gusts "+Math.round(c.wind_gusts_10m)+" km/h");el("needle").style.transform="rotate("+c.wind_direction_10m+"deg)";
+if(d.bom&&d.bom.current&&d.bom.current.rain_since_9am_mm!==null&&d.bom.current.rain_since_9am_mm!==undefined)put("rainObs","BOM since 9am: "+Number(d.bom.current.rain_since_9am_mm).toFixed(1)+" mm");var start=0;for(var i=0;i<h.time.length;i++){if(h.time[i]>=c.time){start=i;break}}
+var temps=[],rains=[],html="",total=0;
+for(var j=start;j<Math.min(start+6,h.time.length);j++){temps.push(Number(h.temperature_2m[j]));rains.push(Number(h.precipitation[j]||0));total+=Number(h.precipitation[j]||0);var code=h.weather_code[j],uv=h.uv_index?h.uv_index[j]:null;html+='<div class="hour"><div class="hourtime">'+(j===start?"Now":h.time[j].substring(11,16))+'</div><div class="houricon">'+icon(code)+'</div><div class="hourtemp">'+Math.round(h.temperature_2m[j])+'°</div><div class="hourrain">Rain '+Math.round(h.precipitation_probability[j]||0)+'%</div><div class="houruv">UV '+(uv===null?"--":Number(uv).toFixed(1))+'</div></div>'}
+put("hours",html);put("hourChart",lineChart(temps,"#f2d58c","#f2d58c"));put("rainTotal",total.toFixed(1)+' <span style="font-size:11px">mm</span>');put("rainChart",lineChart(rains,"#83c9ed","#83c9ed"));
+var forecastUi=0;if(h.time&&h.uv_index){var target=(c.time||"").substring(0,13),ix=-1;for(var q=0;q<h.time.length;q++){if(h.time[q].substring(0,13)===target){ix=q;break}}if(ix<0){for(var q2=0;q2<h.time.length;q2++){if(h.time[q2]>=(c.time||"")){ix=q2;break}}}if(ix>=0)forecastUi=Number(h.uv_index[ix])}var ui=forecastUi,uvSource="Open-Meteo forecast";if(d.arpansa_uv&&d.arpansa_uv.status==="OK"&&d.arpansa_uv.index!==undefined){ui=Number(d.arpansa_uv.index);uvSource="ARPANSA Brisbane · observed"}var uvName=ui<3?"Low":ui<6?"Moderate":ui<8?"High":ui<11?"Very high":"Extreme",uvColor=ui<3?"#6dba74":ui<6?"#f0ce52":ui<8?"#ef984c":ui<11?"#df6262":"#a66cc1";put("uv",ui.toFixed(1));put("uvLabel",uvName+" · "+uvSource);el("uv").style.color=uvColor;el("uvLabel").style.color=uvColor;el("uvMarker").style.left=(Math.max(0,Math.min(12,ui))/12*100)+"%";put("uvMax","Today's maximum UV forecast: "+(dy.uv_index_max?Number(dy.uv_index_max[0]).toFixed(1):"--")+" · Open-Meteo");
+var sr=dy.sunrise&&dy.sunrise[0]?dy.sunrise[0]:"",ss=dy.sunset&&dy.sunset[0]?dy.sunset[0]:"";put("sunrise",sr?"Sunrise "+sr.substring(11,16):"Sunrise --:--");put("sunset",ss?"Sunset "+ss.substring(11,16):"Sunset --:--");function localDateMs(s){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s);if(!m)return NaN;return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),Number(m[4]),Number(m[5]),0,0).getTime()}var sunX=20,sunY=44,sunVisible=false;if(sr&&ss){var nowMs=new Date().getTime(),riseMs=localDateMs(sr),setMs=localDateMs(ss);if(!isNaN(riseMs)&&!isNaN(setMs)&&setMs>riseMs&&nowMs>=riseMs&&nowMs<=setMs){var sunT=(nowMs-riseMs)/(setMs-riseMs);sunX=4+192*sunT;sunY=44-36*4*sunT*(1-sunT);sunVisible=true}}var sunMark=sunVisible?'<circle cx="'+sunX+'" cy="'+sunY+'" r="6" fill="#f4d16e" stroke="#fff0b8" stroke-width="1"/>':'<circle cx="'+sunX+'" cy="44" r="3" fill="#8494ad"/>';put("sunChart",'<svg width="100%" height="53" viewBox="0 0 200 53"><path d="M4 44 Q100 -28 196 44" fill="none" stroke="#8494ad" stroke-width="2" stroke-dasharray="3 3"/><path d="M4 44 Q100 -28 196 44 L196 49 L4 49Z" fill="#e9d38e" opacity=".12"/>'+sunMark+'<path d="M4 48H196" stroke="#8494ad" stroke-width="1"/></svg>');
+var days="";for(var k=0;k<dy.time.length;k++){days+='<div class="day"><div class="dayname">'+dayName(dy.time[k],k)+'</div><div class="dayicon">'+icon(dy.weather_code[k])+'</div><div class="daytemp">'+Math.round(dy.temperature_2m_max[k])+'° / '+Math.round(dy.temperature_2m_min[k])+'°</div><div class="dayrain">Rain '+Math.round(dy.precipitation_probability_max[k]||0)+'%</div><div class="dayuv">UV '+Number(dy.uv_index_max[k]).toFixed(1)+'</div></div>'}put("days",days)
+}
+clock();window.setInterval(clock,15000);load();window.setInterval(load,1200000)
+}());
+</script>
+</body>
+</html>
