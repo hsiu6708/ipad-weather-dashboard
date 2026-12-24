@@ -71,27 +71,39 @@ jobs:
               }
 
           # ARPANSA real-time UV observation (Brisbane detector).
+          # The feed identifies locations by id (e.g. Brisbane) and also
+          # provides a three-letter name code (e.g. bri).
           try:
               uvroot = ET.parse("arpansa_uv.xml").getroot()
-              candidates = []
               for node in uvroot.iter():
+                  tag = node.tag.split("}")[-1].lower()
+                  if tag != "location":
+                      continue
                   attrs = {k.lower(): v for k, v in node.attrib.items()}
-                  vals = {child.tag.lower(): (child.text or "").strip() for child in list(node)}
-                  name = attrs.get("name") or vals.get("name") or ""
-                  if "bri" in name.lower() or "brisbane" in name.lower():
-                      def pick(key):
-                          return attrs.get(key) or vals.get(key)
-                      status = pick("status") or "OK"
-                      index = pick("index") or pick("uv_index") or pick("value")
-                      if status.upper() == "OK" and index:
+                  vals = {child.tag.split("}")[-1].lower(): (child.text or "").strip() for child in list(node)}
+                  station_id = attrs.get("id") or vals.get("id") or ""
+                  station_name = vals.get("name") or attrs.get("name") or station_id
+                  if station_id.lower() == "brisbane" or station_name.lower() in ("bri", "brisbane"):
+                      status = (vals.get("status") or attrs.get("status") or "NA").upper()
+                      index = vals.get("index") or attrs.get("index")
+                      record = {
+                          "station": "Brisbane",
+                          "station_code": station_name,
+                          "index": None,
+                          "time": vals.get("time") or attrs.get("time") or "",
+                          "date": vals.get("date") or attrs.get("date") or "",
+                          "status": status,
+                          "source": "ARPANSA"
+                      }
+                      if index is not None:
                           try:
-                              candidates.append({"station": name, "index": float(index), "time": pick("time") or "", "date": pick("date") or "", "status": status, "source": "ARPANSA"})
+                              record["index"] = float(index)
                           except (TypeError, ValueError):
                               pass
-              if candidates:
-                  data["arpansa_uv"] = candidates[0]
-          except (OSError, ET.ParseError):
-              pass
+                      data["arpansa_uv"] = record
+                      break
+          except (OSError, ET.ParseError) as e:
+              print("ARPANSA UV feed could not be parsed:", str(e))
 
           warnings = []
           root = ET.parse("bom_warnings.xml").getroot()
