@@ -36,6 +36,9 @@ jobs:
           curl --fail --silent --show-error --location --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
             "http://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml" \
             --output bom_warnings.xml
+          curl --fail --silent --show-error --location --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
+            "https://uvdata.arpansa.gov.au/xml/uvvalues.xml" \
+            --output arpansa_uv.xml || echo "ARPANSA UV feed unavailable; retaining forecast fallback"
 
       - name: Combine weather sources
         run: |
@@ -66,6 +69,29 @@ jobs:
                       "pressure_hpa": r.get("press_qnh")
                   }
               }
+
+          # ARPANSA real-time UV observation (Brisbane detector).
+          try:
+              uvroot = ET.parse("arpansa_uv.xml").getroot()
+              candidates = []
+              for node in uvroot.iter():
+                  attrs = {k.lower(): v for k, v in node.attrib.items()}
+                  vals = {child.tag.lower(): (child.text or "").strip() for child in list(node)}
+                  name = attrs.get("name") or vals.get("name") or ""
+                  if "bri" in name.lower() or "brisbane" in name.lower():
+                      def pick(key):
+                          return attrs.get(key) or vals.get(key)
+                      status = pick("status") or "OK"
+                      index = pick("index") or pick("uv_index") or pick("value")
+                      if status.upper() == "OK" and index:
+                          try:
+                              candidates.append({"station": name, "index": float(index), "time": pick("time") or "", "date": pick("date") or "", "status": status, "source": "ARPANSA"})
+                          except (TypeError, ValueError):
+                              pass
+              if candidates:
+                  data["arpansa_uv"] = candidates[0]
+          except (OSError, ET.ParseError):
+              pass
 
           warnings = []
           root = ET.parse("bom_warnings.xml").getroot()
