@@ -36,9 +36,13 @@ jobs:
           curl --fail --silent --show-error --location --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
             "http://www.bom.gov.au/fwo/IDZ00056.warnings_qld.xml" \
             --output bom_warnings.xml
-          curl --fail --silent --show-error --location --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
-            "https://uvdata.arpansa.gov.au/xml/uvvalues.xml" \
-            --output arpansa_uv.xml || echo "ARPANSA UV feed unavailable; retaining forecast fallback"
+          if ! curl --fail --silent --show-error --location --connect-timeout 15 --max-time 30 --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
+            "https://uvdata.arpansa.gov.au/xml/uvvalues.xml" --output arpansa_uv.xml; then
+            echo "HTTPS ARPANSA feed unavailable; trying HTTP"
+            rm -f arpansa_uv.xml
+            curl --fail --silent --show-error --location --connect-timeout 10 --max-time 20 --user-agent "Mozilla/5.0 (compatible; WeatherDashboard/1.0)" \
+              "http://uvdata.arpansa.gov.au/xml/uvvalues.xml" --output arpansa_uv.xml || echo "ARPANSA UV feed unavailable; retaining Open-Meteo fallback"
+          fi
 
       - name: Combine weather sources
         run: |
@@ -75,9 +79,6 @@ jobs:
           # provides a three-letter name code (e.g. bri).
           try:
               uvroot = ET.parse("arpansa_uv.xml").getroot()
-              print("ARPANSA XML root:", uvroot.tag, "attributes:", uvroot.attrib)
-              for node in list(uvroot)[:20]:
-                  print("ARPANSA top-level:", node.tag, node.attrib, [(c.tag, (c.text or "").strip()[:100], c.attrib) for c in list(node)[:12]])
               for node in uvroot.iter():
                   tag = node.tag.split("}")[-1].lower()
                   if tag != "location":
@@ -106,7 +107,7 @@ jobs:
                       data["arpansa_uv"] = record
                       break
           except (OSError, ET.ParseError) as e:
-              print("ARPANSA UV feed could not be parsed:", str(e))
+              print("ARPANSA UV feed unavailable or unreadable; using Open-Meteo fallback:", str(e))
 
           warnings = []
           root = ET.parse("bom_warnings.xml").getroot()
