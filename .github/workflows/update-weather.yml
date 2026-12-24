@@ -75,6 +75,9 @@ jobs:
           # provides a three-letter name code (e.g. bri).
           try:
               uvroot = ET.parse("arpansa_uv.xml").getroot()
+              print("ARPANSA XML root:", uvroot.tag, "attributes:", uvroot.attrib)
+              for node in list(uvroot)[:20]:
+                  print("ARPANSA top-level:", node.tag, node.attrib, [(c.tag, (c.text or "").strip()[:100], c.attrib) for c in list(node)[:12]])
               for node in uvroot.iter():
                   tag = node.tag.split("}")[-1].lower()
                   if tag != "location":
