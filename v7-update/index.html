@@ -27,13 +27,13 @@ body{padding:10px}
 .hero{display:block;flex:0 0 38%;background:linear-gradient(145deg,#354767,#293956 58%,#202f4c);position:relative}
 .hourly{display:flex;flex:1 1 0;flex-direction:column}
 .cardtitle{font-size:10px;color:#c1cce0;letter-spacing:1px;font-weight:600;text-transform:uppercase;margin-bottom:7px}
-.hero-layout{display:flex;justify-content:space-between;align-items:flex-start}
+.hero-layout{display:flex;justify-content:space-between;align-items:flex-start}.hero-details{min-width:0;flex:1}.temp-row{display:flex;align-items:center;gap:18px}.temp-reading{white-space:nowrap}.temp-range{font-size:13px;line-height:1.65;color:#c7d4e7;letter-spacing:.2px;white-space:nowrap;padding-top:7px}
 .temp{font-size:52px;line-height:1;font-weight:300;letter-spacing:-2px;margin:8px 0 2px}
 .unit{font-size:18px;color:#c7d1e2;letter-spacing:0}
-.humidity{font-size:16px;color:#d9e1ee}
-.condition{font-size:13px;color:#e4eaf4;margin-top:5px}
-.feels{font-size:10px;color:#b7c5d9;margin-top:4px}
-.heroicon{font-size:76px;line-height:1;margin:2px 12px 0 0}
+.humidity{font-size:15px;color:#d9e1ee;margin-top:2px}
+.condition{font-size:14px;color:#e4eaf4;margin-top:3px}
+.feels{font-size:15px;color:#d9e1ee;margin-top:2px}
+.heroicon{font-size:96px;line-height:1;margin:0 8px 0 10px}
 .hero-meta{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;color:#b9c6d9;font-size:9px}
 .hourstrip{display:flex;gap:5px;flex:1;min-height:0}
 .hour{flex:1;min-width:0;background:rgba(11,23,42,.22);border-radius:8px;padding:6px 3px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -80,6 +80,9 @@ a{color:#d4e9ff;text-decoration:none}
   .toprow,.bottomrow{position:static;display:flex;height:auto}
   .hero,.hourly,.bottomrow .card,.dayscard{position:static;width:auto;height:auto}
 }
+
+/* Slightly larger dashboard typography for improved distance readability */
+.place{font-size:22px}.subplace{font-size:11px}.date{font-size:11px}.cardtitle{font-size:11px}.hourtime{font-size:11px}.hourrain,.houruv{font-size:10px}.dayname{font-size:11px}.dayrain,.dayuv{font-size:10px}.mini-sub{font-size:10px}.sun-times{font-size:11px}.hero-meta{font-size:10px}.footer{font-size:9px}
 </style>
 </head>
 <body>
@@ -90,7 +93,7 @@ a{color:#d4e9ff;text-decoration:none}
     <div class="toprow">
       <section class="card hero">
         <div class="cardtitle">Current conditions · BOM observation + forecast</div>
-        <div class="hero-layout"><div><div><span class="temp" id="temperature">--°</span><span class="unit">C</span></div><div class="humidity" id="humidity">💧 --%</div><div class="condition" id="condition">Loading weather…</div><div class="feels" id="feels">Feels like --°C</div></div><div class="heroicon" id="heroIcon">☀</div></div>
+        <div class="hero-layout"><div class="hero-details"><div class="temp-row"><div class="temp-reading"><span class="temp" id="temperature">--°</span><span class="unit">C</span></div><div class="temp-range"><div id="todayMin">Min --°</div><div id="todayMax">Max --°</div></div></div><div class="feels" id="feels">Feels like --°C</div><div class="humidity" id="humidity">Humidity --%</div><div class="condition" id="condition">Loading weather…</div></div><div class="heroicon" id="heroIcon">☀</div></div>
         <div class="hero-meta"><span id="updated">Loading weather observations and forecast…</span><span id="cloud">Cloud --%</span></div>
       </section>
       <section class="card hourly">
@@ -123,7 +126,7 @@ function clock(){var d=new Date();put("clock",pad(d.getHours())+":"+pad(d.getMin
 function load(){var x=new XMLHttpRequest();x.open("GET",weatherUrl+"?_="+new Date().getTime(),true);x.timeout=15000;x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){try{render(JSON.parse(x.responseText))}catch(e){put("updated","Data format error")}}else put("updated","Weather data unavailable (HTTP "+x.status+")")}};x.onerror=function(){put("updated","Could not load weather data")};x.ontimeout=function(){put("updated","Weather data timed out")};x.send(null)}
 function render(d){
 var c=d.current||{},h=d.hourly||{},dy=d.daily||{};
-put("temperature",Math.round(c.temperature_2m)+"°");put("humidity","💧 "+Math.round(c.relative_humidity_2m)+"%");put("condition",desc(c.weather_code));put("heroIcon",icon(c.weather_code));put("feels","Feels like "+Math.round(c.apparent_temperature)+"°C");put("cloud","Cloud "+Math.round(c.cloud_cover)+"%");put("updated","Forecast: "+(c.time||"").replace("T"," "));
+if(dy.temperature_2m_min&&dy.temperature_2m_min.length){put("todayMin","Min "+Math.round(dy.temperature_2m_min[0])+"°");}if(dy.temperature_2m_max&&dy.temperature_2m_max.length){put("todayMax","Max "+Math.round(dy.temperature_2m_max[0])+"°");}put("temperature",Math.round(c.temperature_2m)+"°");put("humidity","💧 "+Math.round(c.relative_humidity_2m)+"%");put("condition",desc(c.weather_code));put("heroIcon",icon(c.weather_code));put("feels","Feels like "+Math.round(c.apparent_temperature)+"°C");put("cloud","Cloud "+Math.round(c.cloud_cover)+"%");put("updated","Forecast: "+(c.time||"").replace("T"," "));
 if(d.bom&&d.bom.current){var bc=d.bom.current;function bv(v){return v===null||v===undefined?"--":Math.round(Number(v))}if(bc.temperature!==null)put("temperature",bv(bc.temperature)+"°");if(bc.relative_humidity!==null)put("humidity","Humidity "+bv(bc.relative_humidity)+"%");if(bc.apparent_temperature!==null)put("feels","Feels like "+bv(bc.apparent_temperature)+"°C");if(bc.wind_speed_kmh!==null)put("wind",bv(bc.wind_speed_kmh)+" km/h");if(bc.wind_gust_kmh!==null)put("gust","Gusts "+bv(bc.wind_gust_kmh)+" km/h");if(bc.wind_direction){var bd={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};put("direction",bc.wind_direction+(bd[bc.wind_direction]===undefined?"":" · "+bd[bc.wind_direction]+"°"));if(bd[bc.wind_direction]!==undefined)el("needle").style.transform="rotate("+bd[bc.wind_direction]+"deg)"}var bs=d.bom.observed_at||"";if(bs.length>=12)bs=bs.substring(0,4)+"-"+bs.substring(4,6)+"-"+bs.substring(6,8)+" "+bs.substring(8,10)+":"+bs.substring(10,12);put("updated","BOM · "+d.bom.station+" · "+bs)}
 var wi=d.bom_warnings&&d.bom_warnings.items?d.bom_warnings.items:[],nearby=[];for(var wz=0;wz<wi.length;wz++){if(/brisbane|south east|southeast|logan|redland|ipswich|gold coast|moreton|scenic rim|heatwave/i.test(wi[wz].title+" "+wi[wz].description))nearby.push(wi[wz])}if(nearby.length){el("warningBanner").className="alert";put("warningTitle","⚠ BOM WARNING");put("warningDetail",nearby[0].title+(nearby.length>1?" · +"+(nearby.length-1)+" nearby":""));el("warningLink").href=nearby[0].link||"https://www.bom.gov.au/qld/warnings/"}else{el("warningBanner").className="alert clear";put("warningTitle","BOM QUEENSLAND");put("warningDetail",wi.length?wi.length+" current statewide warnings · none specifically mention SE Queensland":"No active warnings detected in Queensland")}
 put("wind",Math.round(c.wind_speed_10m)+" km/h");put("direction",dir(c.wind_direction_10m)+" · "+Math.round(c.wind_direction_10m)+"°");put("gust","Gusts "+Math.round(c.wind_gusts_10m)+" km/h");el("needle").style.transform="rotate("+c.wind_direction_10m+"deg)";
