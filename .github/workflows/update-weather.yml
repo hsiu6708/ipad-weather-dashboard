@@ -144,6 +144,6 @@ jobs:
           else
             git commit -m "Refresh BOM and forecast weather data"
             # Rebase on any dashboard/UI commit pushed while this job was running.
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
