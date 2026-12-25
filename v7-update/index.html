@@ -27,7 +27,7 @@ body{padding:10px}
 .hero{display:block;flex:0 0 38%;background:linear-gradient(145deg,#354767,#293956 58%,#202f4c);position:relative}
 .hourly{display:flex;flex:1 1 0;flex-direction:column}
 .cardtitle{font-size:10px;color:#c1cce0;letter-spacing:1px;font-weight:600;text-transform:uppercase;margin-bottom:7px}
-.hero-layout{display:flex;justify-content:space-between;align-items:flex-start}.hero-details{min-width:0;flex:1}.temp-row{display:flex;align-items:center;gap:18px}.temp-reading{white-space:nowrap}.temp-range{font-size:13px;line-height:1.65;color:#c7d4e7;letter-spacing:.2px;white-space:nowrap;padding-top:7px}
+.hero-layout{display:flex;justify-content:space-between;align-items:flex-start}.hero-details{min-width:0;flex:1}.temp-row{display:flex;align-items:center;gap:30px}.temp-reading{white-space:nowrap}.temp-range{font-size:13px;line-height:1.65;color:#c7d4e7;letter-spacing:.2px;white-space:nowrap;padding-top:7px;margin-left:10px}
 .temp{font-size:52px;line-height:1;font-weight:300;letter-spacing:-2px;margin:8px 0 2px}
 .unit{font-size:18px;color:#c7d1e2;letter-spacing:0}
 .humidity{font-size:15px;color:#d9e1ee;margin-top:2px}
@@ -92,7 +92,7 @@ a{color:#d4e9ff;text-decoration:none}
   <div class="main">
     <div class="toprow">
       <section class="card hero">
-        <div class="cardtitle">Current conditions · BOM observation + forecast</div>
+        <div class="cardtitle">Current conditions</div>
         <div class="hero-layout"><div class="hero-details"><div class="temp-row"><div class="temp-reading"><span class="temp" id="temperature">--°</span><span class="unit">C</span></div><div class="temp-range"><div id="todayMin">Min --°</div><div id="todayMax">Max --°</div></div></div><div class="feels" id="feels">Feels like --°C</div><div class="humidity" id="humidity">Humidity --%</div><div class="condition" id="condition">Loading weather…</div></div><div class="heroicon" id="heroIcon">☀</div></div>
         <div class="hero-meta"><span id="updated">Loading weather observations and forecast…</span><span id="cloud">Cloud --%</span></div>
       </section>
