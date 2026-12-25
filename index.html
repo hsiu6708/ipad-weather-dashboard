@@ -83,6 +83,11 @@ a{color:#d4e9ff;text-decoration:none}
 
 /* Slightly larger dashboard typography for improved distance readability */
 .place{font-size:22px}.subplace{font-size:11px}.date{font-size:11px}.cardtitle{font-size:11px}.hourtime{font-size:11px}.hourrain,.houruv{font-size:10px}.dayname{font-size:11px}.dayrain,.dayuv{font-size:10px}.mini-sub{font-size:10px}.sun-times{font-size:11px}.hero-meta{font-size:10px}.footer{font-size:9px}
+
+/* Vector weather icons: consistent appearance on legacy iPad Safari */
+.heroicon .weather-symbol{display:block;width:96px;height:96px}
+.houricon .weather-symbol{display:block;width:29px;height:29px}
+.dayicon .weather-symbol{display:block;width:27px;height:27px}
 </style>
 </head>
 <body>
@@ -118,7 +123,24 @@ var weatherUrl="weather.json";
 var labels={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Heavy freezing drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",66:"Freezing rain",67:"Heavy freezing rain",71:"Slight snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Severe thunderstorm"};
 var symbols={0:"☀",1:"🌤",2:"⛅",3:"☁",45:"≋",48:"≋",51:"☂",53:"☂",55:"☂",56:"☂",57:"☂",61:"🌧",63:"🌧",65:"🌧",66:"🌧",67:"🌧",71:"❄",73:"❄",75:"❄",77:"❄",80:"🌦",81:"🌦",82:"🌧",85:"❄",86:"❄",95:"⚡",96:"⛈",99:"⛈"};
 function el(id){return document.getElementById(id)}function put(id,v){el(id).innerHTML=v}function pad(n){return n<10?"0"+n:n}
-function desc(c){return labels[c]||"Conditions"}function icon(c){return symbols[c]||"·"}
+function icon(c){
+var sun='<circle cx="22" cy="22" r="9" fill="none" stroke="#f6cf70" stroke-width="3"/><g stroke="#f6cf70" stroke-width="3" stroke-linecap="round"><path d="M22 5v5 M22 34v5 M5 22h5 M34 22h5 M10 10l4 4 M30 30l4 4 M34 10l-4 4 M14 30l-4 4"/></g>';
+var cloud='<path d="M18 46h29a10 10 0 0 0 1-20 15 15 0 0 0-29-3 11 11 0 0 0-1 23z" fill="#b9d8ee" fill-opacity=".16" stroke="#d7e9f7" stroke-width="3" stroke-linejoin="round"/>';
+var rain='<g stroke="#83c9ed" stroke-width="3.5" stroke-linecap="round"><path d="M23 51l-4 7 M36 51l-4 7 M49 51l-4 7"/></g>';
+var snow='<g stroke="#dcecff" stroke-width="2.5" stroke-linecap="round"><path d="M22 51v9 M18 53l8 5 M26 53l-8 5 M40 51v9 M36 53l8 5 M44 53l-8 5"/></g>';
+var svgStart='<svg class="weather-symbol" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">';
+var svgEnd='</svg>';
+var n=Number(c);
+if(n===0)return svgStart+sun+svgEnd;
+if(n===1)return svgStart+'<g transform="translate(5 0) scale(.85)">'+sun+'</g>'+cloud+svgEnd;
+if(n===2)return svgStart+'<g transform="translate(5 0) scale(.85)">'+sun+'</g>'+cloud+svgEnd;
+if(n===45||n===48)return svgStart+cloud+'<g stroke="#b9d8ee" stroke-width="3" stroke-linecap="round"><path d="M9 53h46 M15 59h34"/></g>'+svgEnd;
+if(n===95||n===96||n===99)return svgStart+cloud+'<path d="M34 43l-8 12h8l-4 8 15-16h-9l5-4" fill="#f5ce69" stroke="#f5ce69" stroke-linejoin="round"/>'+svgEnd;
+if(n>=71&&n<=77||n===85||n===86)return svgStart+cloud+snow+svgEnd;
+if(n>=51&&n<=67||n>=80&&n<=82)return svgStart+cloud+rain+svgEnd;
+if(n===3)return svgStart+cloud+svgEnd;
+return svgStart+sun+svgEnd;
+}
 function dir(d){var a=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];return a[Math.round(d/22.5)%16]}
 function dayName(s,i){if(i===0)return"Today";if(i===1)return"Tomorrow";var p=s.split("-");return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(Number(p[0]),Number(p[1])-1,Number(p[2])).getDay()]}
 function lineChart(values,color,fill){if(!values||values.length<2)return"";var mn=Math.min.apply(null,values),mx=Math.max.apply(null,values);if(mx===mn)mx=mn+1;var pts=[];for(var i=0;i<values.length;i++)pts.push((5+i*190/(values.length-1))+","+(43-(values[i]-mn)/(mx-mn)*35));var area="5,48 "+pts.join(" ")+" 195,48";return'<svg width="100%" height="53" viewBox="0 0 200 53" preserveAspectRatio="none"><polygon points="'+area+'" fill="'+fill+'" opacity=".22"/><polyline points="'+pts.join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
