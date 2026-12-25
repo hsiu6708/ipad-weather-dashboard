@@ -14,6 +14,11 @@ on:
 permissions:
   contents: write
 
+# Prevent scheduled/manual refresh runs from racing while publishing weather.json.
+concurrency:
+  group: weather-data-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -138,5 +143,7 @@ jobs:
             echo "Weather data has not changed."
           else
             git commit -m "Refresh BOM and forecast weather data"
+            # Rebase on any dashboard/UI commit pushed while this job was running.
+            git pull --rebase origin main
             git push
           fi
