@@ -122,6 +122,7 @@ a{color:#d4e9ff;text-decoration:none}
 var weatherUrl="../weather.json";
 var labels={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Heavy drizzle",56:"Freezing drizzle",57:"Heavy freezing drizzle",61:"Slight rain",63:"Moderate rain",65:"Heavy rain",66:"Freezing rain",67:"Heavy freezing rain",71:"Slight snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Rain showers",81:"Rain showers",82:"Heavy showers",85:"Snow showers",86:"Heavy snow showers",95:"Thunderstorm",96:"Thunderstorm with hail",99:"Severe thunderstorm"};
 var symbols={0:"☀",1:"🌤",2:"⛅",3:"☁",45:"≋",48:"≋",51:"☂",53:"☂",55:"☂",56:"☂",57:"☂",61:"🌧",63:"🌧",65:"🌧",66:"🌧",67:"🌧",71:"❄",73:"❄",75:"❄",77:"❄",80:"🌦",81:"🌦",82:"🌧",85:"❄",86:"❄",95:"⚡",96:"⛈",99:"⛈"};
+function desc(code){var n=Number(code);return labels[n]||"Conditions unavailable"}
 function el(id){return document.getElementById(id)}function put(id,v){el(id).innerHTML=v}function pad(n){return n<10?"0"+n:n}
 function icon(c){
 var sun='<circle cx="22" cy="22" r="9" fill="none" stroke="#f6cf70" stroke-width="3"/><g stroke="#f6cf70" stroke-width="3" stroke-linecap="round"><path d="M22 5v5 M22 34v5 M5 22h5 M34 22h5 M10 10l4 4 M30 30l4 4 M34 10l-4 4 M14 30l-4 4"/></g>';
