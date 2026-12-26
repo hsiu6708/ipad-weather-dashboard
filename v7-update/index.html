@@ -137,6 +137,16 @@ body{padding:10px}
 .heroicon{flex:0 0 96px;width:96px;height:96px;display:flex;align-items:flex-start;justify-content:center}.heroicon .weather-symbol{display:block;width:96px;height:96px}
 .houricon .weather-symbol{display:block;width:29px;height:29px}
 .dayicon .weather-symbol{display:block;width:27px;height:27px}
+
+/* iPad landscape refinements only: rainfall spacing and a clearer, tighter calendar */
+@media (orientation:landscape) and (min-width:701px) and (max-width:1100px) {
+  .rainhead{gap:18px}
+  .calendar .month-title{font-size:15px;margin-bottom:5px}
+  .calendar .calendar-grid{flex:0 0 88%;height:88%}
+  .calendar .cal-cell{font-size:12px}
+  .calendar .cal-cell.weekday{font-size:10px}
+  .calendar .cal-today{font-size:11px;line-height:14px;margin-top:0}
+}
 </style>
 </head>
 <body>
