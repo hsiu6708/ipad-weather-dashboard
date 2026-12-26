@@ -83,37 +83,46 @@ body{padding:10px}
 }a{color:#d4e9ff;text-decoration:none}
 @media(orientation:portrait),(max-width:700px){html,body{height:auto;min-height:100%;overflow:auto}body{padding:8px}.wrap{height:auto;min-height:100%}.header{height:auto;min-height:35px}.main{display:block;height:auto}.toprow,.bottomrow{height:auto;flex:none;display:flex;flex-direction:column}.hero{min-height:190px}.hourly{min-height:220px}.bottomrow .card{min-height:135px}.dayscard{height:180px;margin-top:7px}.footer{height:auto;white-space:normal;padding:7px}.bottomrow{gap:0}}
 
-/* Robust fixed-panel layout for legacy iOS Safari */
+
+/* Final landscape layout correction: single, non-overlapping 4-column composition */
 @media (orientation:landscape) and (min-width:701px) {
-  .wrap{position:relative;height:100%;display:block}
-  .alert{position:absolute;top:42px;left:0;right:0}
-  .header{position:absolute;top:0;left:0;right:0}
-  .main{position:absolute;top:82px;bottom:20px;left:0;right:0;height:auto;min-height:0;display:block}
-  .toprow{position:absolute;top:0;left:0;right:0;height:43%;display:block}
-  .hero{position:absolute;left:0;top:0;bottom:0;width:38%;height:auto}
-  .hourly{position:absolute;right:0;top:0;bottom:0;width:calc(62% - 7px);height:auto}
-  .bottomrow{position:absolute;left:0;right:0;top:calc(43% + 7px);height:29%;display:block}
-  .bottomrow .card{position:absolute;top:0;bottom:0;width:calc(25% - 6px);height:auto}
-  .bottomrow .card:nth-child(1){left:0}
-  .bottomrow .card:nth-child(2){left:25%}
-  .bottomrow .card:nth-child(3){left:50%}
-  .bottomrow .card:nth-child(4){right:0}
-  .dayscard{position:absolute;left:0;right:0;top:calc(72% + 14px);bottom:0;height:auto}
-  .footer{position:absolute;left:0;right:0;bottom:0;height:13px}
+  .wrap{position:relative;display:block;height:100%}
+  .header{position:absolute;left:0;right:0;top:0;height:38px}
+  .alert{position:absolute;left:0;right:0;top:42px;height:32px}
+  .main{position:absolute;left:0;right:0;top:82px;bottom:20px;height:auto;min-height:0;display:block}
+  .toprow{position:absolute;left:0;right:0;top:0;height:76%;display:block}
+  .hero{position:absolute;left:0;top:0;width:24%;height:54%;min-height:0}
+  .calendar{position:absolute;left:0;top:calc(54% + 7px);bottom:0;width:24%;min-height:0}
+  .hourly{position:absolute;left:calc(24% + 7px);right:calc(16% + 14px);top:0;bottom:0;width:auto;min-height:0}
+  .sidecol{position:absolute;right:0;top:0;bottom:0;width:16%;display:block;min-height:0}
+  .sidecol .card{position:absolute;left:0;right:0;padding:8px;min-height:0}
+  .sidecol .card:nth-child(1){top:0;height:31%}
+  .sidecol .card:nth-child(2){top:calc(31% + 7px);height:31%}
+  .sidecol .card:nth-child(3){top:calc(62% + 14px);bottom:0}
+  .dayscard{position:absolute;left:0;right:0;bottom:0;height:22%;display:flex}
+  .hero-layout{width:100%;min-width:0}
+  .hero-details{flex:1 1 auto;min-width:0}
+  .heroicon{flex:0 0 96px;width:96px;height:96px;display:flex;align-items:flex-start;justify-content:center;margin:5px 0 0 6px}
+  .heroicon .weather-symbol{display:block;width:96px;height:96px;max-width:100%}
 }
 @media (orientation:portrait),(max-width:700px) {
   .wrap{position:static;display:flex;height:auto}
   .alert,.header,.main{position:static}
   .main{display:block;height:auto}
-  .toprow,.bottomrow{position:static;display:flex;height:auto}
-  .hero,.hourly,.bottomrow .card,.dayscard{position:static;width:auto;height:auto}
+  .toprow{position:static;display:flex;flex-direction:column;height:auto;gap:7px}
+  .hero,.calendar,.hourly,.sidecol,.dayscard{position:static;width:auto;height:auto}
+  .hero{min-height:190px}
+  .calendar{min-height:220px}
+  .hourly{min-height:280px}
+  .sidecol{display:flex;flex-wrap:wrap;gap:7px;min-height:260px}
+  .sidecol .card{position:static;flex:1 1 45%;min-height:120px}
+  .sidecol .card:last-child{flex-basis:100%}
+  .dayscard{min-height:180px;margin-top:7px}
+  .footer{position:static;height:auto;white-space:normal;padding:7px}
 }
 
-/* Slightly larger dashboard typography for improved distance readability */
-.place{font-size:22px}.subplace{font-size:11px}.date{font-size:11px}.cardtitle{font-size:11px}.hourtime{font-size:11px}.hourrain,.houruv{font-size:10px}.dayname{font-size:11px}.dayrain,.dayuv{font-size:10px}.mini-sub{font-size:10px}.sun-times{font-size:11px}.hero-meta{font-size:10px}.footer{font-size:9px}
-
 /* Vector weather icons: consistent appearance on legacy iPad Safari */
-.heroicon .weather-symbol{display:block;width:96px;height:96px}
+.heroicon{flex:0 0 96px;width:96px;height:96px;display:flex;align-items:flex-start;justify-content:center}.heroicon .weather-symbol{display:block;width:96px;height:96px}
 .houricon .weather-symbol{display:block;width:29px;height:29px}
 .dayicon .weather-symbol{display:block;width:27px;height:27px}
 </style>
