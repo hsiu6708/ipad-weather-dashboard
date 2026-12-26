@@ -140,7 +140,7 @@ body{padding:10px}
 
 /* iPad landscape refinements only: rainfall spacing and a clearer, tighter calendar */
 @media (orientation:landscape) and (min-width:701px) and (max-width:1100px) {
-  .rainhead{gap:32px}
+  .rainhead{flex-direction:column;align-items:flex-start;gap:2px}
   .calendar .month-title{font-size:15px;margin-bottom:5px}
   .calendar .calendar-grid{flex:0 0 88%;height:88%}
   .calendar .cal-cell{font-size:12px}
