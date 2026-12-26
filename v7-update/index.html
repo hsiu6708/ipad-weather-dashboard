@@ -121,6 +121,18 @@ body{padding:10px}
   .footer{position:static;height:auto;white-space:normal;padding:7px}
 }
 
+/* Compact hero typography for older iPad landscape widths: prevent Min/Max colliding with temperature unit */
+@media (orientation:landscape) and (min-width:701px) and (max-width:1100px) {
+  .hero-layout{align-items:flex-start}
+  .hero-details{min-width:0;flex:1 1 auto}
+  .temp-row{gap:6px;flex-wrap:nowrap;align-items:center}
+  .temp-reading{flex:0 0 auto}
+  .temp{font-size:36px;letter-spacing:-1.5px}
+  .unit{font-size:14px}
+  .temp-range{font-size:10px;line-height:1.55;padding-top:5px;margin-left:0;letter-spacing:0}
+  .heroicon{flex:0 0 72px;width:72px;height:72px;margin-left:4px}
+  .heroicon .weather-symbol{width:72px;height:72px}
+}
 /* Vector weather icons: consistent appearance on legacy iPad Safari */
 .heroicon{flex:0 0 96px;width:96px;height:96px;display:flex;align-items:flex-start;justify-content:center}.heroicon .weather-symbol{display:block;width:96px;height:96px}
 .houricon .weather-symbol{display:block;width:29px;height:29px}
